@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | Azizi Samim</title>
+    <title>Contact | Sami ullah Azizi</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -627,7 +627,7 @@
                         'href'  => 'https://www.facebook.com/profile.php?id=100088910771928',
                         'icon'  => 'fab fa-facebook-f',
                         'name'  => 'Facebook',
-                        'user'  => 'Azizi Samim',
+                        'user'  => 'Sami ullah Azizi',
                         'bg'    => 'linear-gradient(135deg,#1877f2,#0c5fcb)',
                     ],
                 ];

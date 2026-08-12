@@ -605,6 +605,7 @@
 
 <body class="light-mode">
 
+
     <!-- Page Progress Bar -->
     <div class="page-progress" id="pageProgress"></div>
 
@@ -623,7 +624,7 @@
             <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 3rem; align-items: center;">
 
                 <!-- ===== LEFT CONTENT ===== -->
-                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;" >
 
                     <!-- Status Badge -->
                     <div class="status-badge animate-1" style="width: fit-content;">
@@ -637,7 +638,7 @@
                             Hello, I'm 👋
                         </p>
                         <h1 style="font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 0.5rem;">
-                            <span class="gradient-text">Azizi Samim</span>
+                            <span class="gradient-text"><?php echo getAllSettings()['site_name']?></span>
                         </h1>
                         <h2 style="font-size: 1.75rem; font-weight: 700; line-height: 1.3;">
                             Freelance
@@ -654,11 +655,11 @@
 
                     <!-- CTA Buttons -->
                     <div class="animate-4" style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="#projects" class="btn-primary">
+                        <a href="/projects" class="btn-primary">
                             <span>View My Work</span>
                             <i class="fas fa-arrow-right"></i>
                         </a>
-                        <a href="#contact" class="btn-secondary">
+                        <a href="/contact" class="btn-secondary">
                             <i class="fas fa-paper-plane"></i>
                             <span>Hire Me</span>
                         </a>
@@ -730,7 +731,7 @@
                     <!-- Profile Image -->
                     <div class="profile-img-container">
                         <img src="assets/images/ahmad.png"
-                             alt="Azizi Samim - Web Developer"
+                             alt="Sami ullah Azizi - Web Developer"
                              onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 280 280%22><rect fill=%22%23f1f5f9%22 width=%22280%22 height=%22280%22/><circle cx=%22140%22 cy=%22100%22 r=%2260%22 fill=%22%23e2e8f0%22/><ellipse cx=%22140%22 cy=%22260%22 rx=%22100%22 ry=%2280%22 fill=%22%23e2e8f0%22/></svg>'">
                     </div>
                 </div>
@@ -824,10 +825,16 @@
                 </div>
             </div>
 
+            <?php
+              echo getAllSettings()['site_name'];
+            
+          
+            ?>
+        
             <!-- ===== STATS ROW ===== -->
-            <div style="
+            <div id='stat' style="
                 display: grid;
-                grid-template-columns: repeat(4, 1fr);
+                grid-template-columns: repeat(4,minmax(200px ,auto));
                 gap: 1.25rem;
                 margin-top: 3.5rem;
             " class="reveal">
@@ -925,7 +932,7 @@
         });
 
         /* ===== TYPING ANIMATION ===== */
-        const roles   = ['Web Developer', 'UI/UX Designer', 'PHP Expert', 'React Dev', 'Problem Solver'];
+        const roles   = ['Web Developer', 'UI/UX Designer', 'PHP Expert', 'Problem Solver'];
         let roleIndex = 0, charIndex = 0, deleting = false;
 
         function typeEffect() {

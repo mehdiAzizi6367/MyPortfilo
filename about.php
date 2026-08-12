@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Azizi Samim - Web Developer</title>
+    <title>About | Sami ullh Azizi - Web Developer</title>
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -623,7 +623,7 @@
             </div>
 
             <h1 style="font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem;">
-                About <span class="gradient-text">Azizi Samim</span>
+                About <span class="gradient-text">Sami ullh Azizi</span>
             </h1>
 
             <p style="font-size: 1rem; max-width: 520px; margin: 0 auto; line-height: 1.8;"
@@ -656,7 +656,7 @@
                             <div style="position: relative; display: inline-block;">
                                 <img src="assets/images/ahmad.png"
                                      class="profile-avatar"
-                                     alt="Azizi Samim"
+                                     alt="Sami ullh Azizi"
                                      onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%236366f1%22 width=%22100%22 height=%22100%22 rx=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Poppins%22 font-size=%2240%22 font-weight=%22700%22>A</text></svg>'">
                                 <div class="online-badge"></div>
                             </div>
@@ -666,7 +666,7 @@
                     <!-- Profile Info -->
                     <div style="padding: 4rem 1.5rem 1.5rem; text-align: center;">
                         <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem;">
-                            Azizi Samim
+                            Sami ullh Azizi
                         </h3>
                         <p style="font-size: 0.82rem; color: #6366f1; font-weight: 500; margin-bottom: 1rem;">
                             Software Engineer & Web Developer
@@ -693,7 +693,7 @@
                             <?php
                             $miniStats = [
                                 ['val' => '3+', 'label' => 'Years'],
-                                ['val' => '50+', 'label' => 'Projects'],
+                                ['val' => '4+', 'label' => 'Projects'],
                                 ['val' => '30+', 'label' => 'Clients'],
                             ];
                             foreach ($miniStats as $ms): ?>
@@ -707,7 +707,7 @@
                         </div>
 
                         <!-- Download CV -->
-                        <a href="assets/cv/azizi-samim-cv.pdf"
+                        <a href="assets/cv/SAMI CV.pdf"
                            download
                            class="btn-primary"
                            style="width: 100%; justify-content: center;">
@@ -731,8 +731,10 @@
                     <?php
                     $infos = [
                         ['icon' => 'fas fa-map-marker-alt', 'label' => 'Location',  'value' => 'Nangarhar, Afghanistan'],
-                        ['icon' => 'fas fa-envelope',        'label' => 'Email',     'value' => 'azizi@email.com'],
-                        ['icon' => 'fas fa-phone',           'label' => 'Phone',     'value' => '+93 xxx xxx xxxx'],
+                        ['icon' => 'fas fa-envelope',        'label' => 'Email',     'value' => 'samiaziziazizi6367@email.com'],
+                        ['icon' => 'fas fa-envelope',        'label' => 'Email',     'value' => 'ahmadaziziazizi6367@email.com'],
+                        ['icon' => 'fas fa-phone',           'label' => 'Phone',     'value' => '+93 770 213 67'],
+                        ['icon' => 'fas fa-phone',           'label' => 'Phone',     'value' => '+93 73 177 77 395'],
                         ['icon' => 'fas fa-language',        'label' => 'Languages', 'value' => 'Pashto, Dari, English'],
                         ['icon' => 'fas fa-heart',           'label' => 'Status',    'value' => 'Available for work'],
                     ];
@@ -770,7 +772,7 @@
 
                     <?php
                     $bios = [
-                        "Hi! I'm <strong>Azizi Samim</strong>, a dedicated Software Engineer and Web Developer 
+                        "Hi! I'm <strong>Sami ullh Azizi</strong>, a dedicated Software Engineer and Web Developer 
                          with over <strong>3 years of hands-on experience</strong> crafting modern, 
                          high-performance web applications. I graduated from 
                          <strong>Nangarhar University</strong>, Faculty of Computer Science, 
@@ -941,10 +943,10 @@
                             'current'  => false,
                         ],
                         [
-                            'period'   => '2014 – 2018',
+                            'period'   => '2019 – 2022',
                             'degree'   => 'High School Diploma',
                             'major'    => 'Mathematics & Sciences',
-                            'school'   => 'Nangarhar High School',
+                            'school'   => 'Charg-e-Safa High School (Graduated 2021)',
                             'faculty'  => '',
                             'grade'    => 'Top of Class',
                             'icon'     => 'fas fa-school',
@@ -1042,7 +1044,6 @@
                         'skills' => [
                             ['name' => 'HTML5 & CSS3',    'level' => 95, 'color' => 'linear-gradient(90deg,#f97316,#ea580c)'],
                             ['name' => 'JavaScript (ES6+)','level' => 85, 'color' => 'linear-gradient(90deg,#eab308,#ca8a04)'],
-                            ['name' => 'React.js',         'level' => 78, 'color' => 'linear-gradient(90deg,#06b6d4,#0284c7)'],
                             ['name' => 'Tailwind CSS',     'level' => 90, 'color' => 'linear-gradient(90deg,#14b8a6,#0d9488)'],
                         ]
                     ],
@@ -1239,7 +1240,7 @@
                     Let's discuss how I can help bring your vision to life.
                 </p>
                 <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                    <a href="contact.php" style="
+                    <a href="contacts.php" style="
                         display: inline-flex;
                         align-items: center;
                         gap: 0.5rem;
@@ -1257,7 +1258,7 @@
                         <i class="fas fa-paper-plane"></i>
                         <span>Get In Touch</span>
                     </a>
-                    <a href="projects.php" style="
+                    <a href="project.php" style="
                         display: inline-flex;
                         align-items: center;
                         gap: 0.5rem;

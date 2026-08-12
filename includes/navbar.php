@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azizi | Portfolio</title>
+    <title>Sami ullah Azizi | Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
+     <?php
+       include('functions.php');
+     ?>
     <style>
         * {
             margin: 0;
@@ -970,10 +973,10 @@
         }
     </style>
 </head>
-<body class="light-mode">
+<body class="light-mode" >
 
     <!-- ===== NAVBAR ===== -->
-    <nav class="navbar" id="navbar">
+    <nav class="navbar" id="navbar" >
         <div style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center;">
             
             <!-- Logo -->
@@ -982,7 +985,7 @@
                     <img src="assets/images/Azizi log.png" alt="Azizi Logo" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%236366f1%22 width=%22100%22 height=%22100%22 rx=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Poppins%22 font-size=%2240%22 font-weight=%22700%22>A</text></svg>'">
                 </div>
                 <div class="logo-text">
-                    Azizi
+                     <?php echo getAllSettings()['site_name'] ?>
                     <span>Portfolio</span>
                 </div>
             </a>
@@ -1015,7 +1018,7 @@
                 </button>
 
                 <!-- CTA Button -->
-                <a href="#contact" class="cta-btn">
+                <a href="contacts.php" class="cta-btn">
                     <span>Hire Me</span>
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -1088,20 +1091,19 @@
             </div>
 
             <h1 class="hero-title">
-                Hi, I'm <span class="gradient-text">Azizi</span><br>
+                Hi, I'm <span class="gradient-text"><?php echo getAllSettings()['site_name'];?></span><br>
                 Creative Developer &<br>
                 <span class="gradient-text">UI/UX Designer</span>
             </h1>
 
             <p class="hero-subtitle">
-                I craft beautiful, high-performance digital experiences that leave 
-                lasting impressions. Let's build something extraordinary together.
+                <?php  echo getAllSettings()['hero_subtitle'] ?>
             </p>
 
             <div class="hero-buttons">
-                <a href="#projects" class="hero-btn hero-btn-primary">
+                <a href="project.php" class="hero-btn hero-btn-primary">
                     <span>View My Work</span>
-                    <i class="fas fa-arrow-right"></i>
+                    <i class="fas fa-arrow-right margin-top:20px;"></i>
                 </a>
                 <a href="#" class="hero-btn hero-btn-secondary">
                     <i class="fas fa-download"></i>
@@ -1115,9 +1117,6 @@
             <span class="scroll-text">Scroll Down</span>
         </div>
     </section>
-
-    <!-- ===== Spacer for scroll testing ===== -->
-    <div style="height: 200vh;"></div>
 
     <script>
         // ===== THEME TOGGLE =====
@@ -1355,7 +1354,7 @@
         });
 
         // ===== TYPE EFFECT ON LOAD =====
-        console.log('%c🚀 Azizi Portfolio', 'font-size: 24px; font-weight: bold; color: #6366f1;');
+        console.log('%c🚀 Sami ullah Azizi Portfolio', 'font-size: 24px; font-weight: bold; color: #6366f1;');
         console.log('%cDesigned & Developed with ❤️', 'font-size: 14px; color: #8b5cf6;');
     </script>
 </body>

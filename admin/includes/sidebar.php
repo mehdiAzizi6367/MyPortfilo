@@ -125,6 +125,14 @@ $unreadCount = countUnread();
                 'page'  => 'add-project',
                 'badge' => null,
             ],
+              // ── ADD THIS ──
+            [
+                'href'  => 'settings.php',
+                'icon'  => 'fas fa-cog',
+                'label' => 'Settings',
+                'page'  => 'settings',
+                'badge' => null,
+             ],
         ];
 
         foreach ($navItems as $item):

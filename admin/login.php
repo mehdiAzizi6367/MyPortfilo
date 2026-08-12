@@ -434,7 +434,10 @@ $attempts = $_SESSION['login_attempts'] ?? 0;
             Back to Portfolio
         </a>
 
-        <div class="card-inner">
+        <div class="card-inner" 
+             data-aos="fade-up"
+             data-aos-duration="800"
+             data-aos-easing="ease-in-out">
             <div class="card-top"></div>
 
             <div class="card-body">
