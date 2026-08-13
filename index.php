@@ -113,6 +113,242 @@
             0%, 100% { opacity: 1; }
             50%       { opacity: 0; }
         }
+/*      hero section */
+ /* ===== HERO GRID LAYOUT ===== */
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    /* ===== LEFT CONTENT ===== */
+    .hero-left {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .hero-heading h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-heading h2 {
+        font-size: clamp(1.2rem, 3vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .hero-heading p {
+        font-size: clamp(0.9rem, 2vw, 1.1rem);
+        font-weight: 500;
+        color: #94a3b8;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-desc {
+        font-size: clamp(0.875rem, 2vw, 1rem);
+        line-height: 1.8;
+        max-width: 480px;
+    }
+
+    /* ===== CTA BUTTONS ===== */
+    .hero-cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    /* ===== SOCIAL LINKS ===== */
+    .social-links {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        background: rgba(99, 102, 241, 0.1);
+        color: #6366f1;
+        border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .social-link:hover {
+        background: #6366f1;
+        color: white;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    /* ===== CENTER - PROFILE ===== */
+    .hero-center {
+        min-width: 280px;
+    }
+
+    /* ===== RIGHT CONTENT ===== */
+    .hero-right {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    /* ===== SKILLS CARD ===== */
+    .skills-card {
+        padding: 1.5rem;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+
+    /* ===== VERIFIED BADGE ===== */
+    .verified-badge {
+        margin-left: auto;
+        background: linear-gradient(135deg,
+            rgba(99, 102, 241, 0.1),
+            rgba(139, 92, 246, 0.1));
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: 8px;
+        padding: 0.25rem 0.6rem;
+        font-size: 0.7rem;
+        color: #6366f1;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* ===== ONLINE DOT ===== */
+    .online-dot {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        width: 14px;
+        height: 14px;
+        background: #22c55e;
+        border-radius: 50%;
+        border: 2px solid white;
+    }
+
+    /* ===== CLIENT AVATAR ===== */
+    .client-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #6366f1;
+        flex-shrink: 0;
+    }
+
+    /* ================================================
+       📱 TABLET - 2 columns (center goes full width)
+    ================================================ */
+    @media (max-width: 1024px) {
+        .hero-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-areas:
+                "left  center"
+                "right right";
+            gap: 2rem;
+        }
+
+        .hero-left   { grid-area: left;   }
+        .hero-center { grid-area: center; justify-self: center; }
+        .hero-right  {
+            grid-area: right;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+    }
+
+    /* ================================================
+       📱 MOBILE - single column stack
+    ================================================ */
+    @media (max-width: 768px) {
+        .hero-grid {
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "center"
+                "left"
+                "right";
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .hero-left {
+            align-items: center;
+        }
+
+        .hero-center {
+            min-width: unset;
+            width: 220px;
+            margin: 0 auto;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .hero-desc {
+            max-width: 100%;
+            text-align: center;
+        }
+
+        .hero-cta {
+            justify-content: center;
+        }
+
+        .social-links {
+            justify-content: center;
+        }
+
+        .status-badge {
+            margin: 0 auto;
+        }
+    }
+
+    /* ================================================
+       📱 SMALL MOBILE
+    ================================================ */
+    @media (max-width: 480px) {
+        .hero-grid {
+            gap: 1.5rem;
+        }
+
+        .hero-center {
+            width: 180px;
+        }
+
+        .hero-cta {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .hero-cta a {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .skills-card {
+            padding: 1rem;
+        }
+
+        .verified-badge {
+            display: none;
+        }
+    }
 
         /* ============ HERO BADGE ============ */
         .status-badge {
@@ -222,40 +458,99 @@
         }
 
         /* ============ STATS CARD ============ */
-        .stat-card {
-            text-align: center;
-            padding: 1.25rem 1.5rem;
+             .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(99, 102, 241, 0.15);
             border-radius: 16px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        body.light-mode .stat-card {
-            background: white;
-            border: 1px solid #f1f5f9;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-        }
-
-        body.dark-mode .stat-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: default;
         }
 
         .stat-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 35px rgba(99,102,241,0.2);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
         }
 
+        .stat-icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg,
+                rgba(99, 102, 241, 0.1),
+                rgba(139, 92, 246, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .stat-value {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-label {
+            font-size: clamp(0.7rem, 2vw, 0.8rem);
+            color: #94a3b8;
+            font-weight: 500;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* 📱 Mobile: 2 columns */
+        @media (max-width: 480px) {
+            #stat {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.75rem !important;
+                margin-top: 2rem !important;
+                padding: 0 0.5rem !important;
+            }
+
+            .stat-card {
+                padding: 1.2rem 0.75rem;
+                border-radius: 12px;
+            }
+
+            .stat-icon-wrapper {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+        }
+
+        /* 📱 Small tablets: 2 columns */
+        @media (min-width: 481px) and (max-width: 768px) {
+            #stat {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1rem !important;
+            }
+        }
+
+        /* 💻 Tablets: 4 columns */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            #stat {
+                grid-template-columns: repeat(4, 1fr) !important;
+                gap: 1rem !important;
+            }
+        }
+
+        /* 🖥️ Desktop: 4 columns */
+        @media (min-width: 1025px) {
+            #stat {
+                grid-template-columns: repeat(4, minmax(160px, auto)) !important;
+                gap: 1.25rem !important;
+            }
+        }
+   
         /* ============ PROFILE IMAGE ============ */
         .profile-wrapper {
             position: relative;
@@ -611,20 +906,18 @@
 
     <!-- Navbar -->
     <?php include 'includes/navbar.php'; ?>
-
     <!-- ===================== HERO SECTION ===================== -->
     <section class="hero-section" id="home">
-
         <!-- Background Blobs -->
         <div class="bg-blob bg-blob-1"></div>
         <div class="bg-blob bg-blob-2"></div>
         <div class="bg-blob bg-blob-3"></div>
 
         <div style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; width: 100%; position: relative; z-index: 1;">
-            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 3rem; align-items: center;">
-
+            <!-- ===== HERO SECTION ===== -->
+             <div class="hero-grid">
                 <!-- ===== LEFT CONTENT ===== -->
-                <div style="display: flex; flex-direction: column; gap: 1.5rem;" >
+                <div class="hero-left">
 
                     <!-- Status Badge -->
                     <div class="status-badge animate-1" style="width: fit-content;">
@@ -633,14 +926,10 @@
                     </div>
 
                     <!-- Heading -->
-                    <div class="animate-2">
-                        <p style="font-size: 1.1rem; font-weight: 500; color: #94a3b8; margin-bottom: 0.5rem;">
-                            Hello, I'm 👋
-                        </p>
-                        <h1 style="font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 0.5rem;">
-                            <span class="gradient-text"><?php echo getAllSettings()['site_name']?></span>
-                        </h1>
-                        <h2 style="font-size: 1.75rem; font-weight: 700; line-height: 1.3;">
+                    <div class="hero-heading animate-2">
+                        <p>Hello, I'm 👋</p>
+                        <h1><span class="gradient-text">Samiullah</span></h1>
+                        <h2>
                             Freelance
                             <span id="typingText" class="gradient-text"></span>
                             <span class="typing-cursor"></span>
@@ -648,53 +937,38 @@
                     </div>
 
                     <!-- Description -->
-                    <p class="animate-3" style="font-size: 1rem; line-height: 1.8; max-width: 480px;" id="heroDesc">
-                        I build beautiful, high-performance web experiences that help 
+                    <p class="hero-desc animate-3" id="heroDesc">
+                        I build beautiful, high-performance web experiences that help
                         businesses grow. Turning ideas into elegant digital solutions.
                     </p>
 
                     <!-- CTA Buttons -->
-                    <div class="animate-4" style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="/projects" class="btn-primary">
+                    <div class="hero-cta animate-4">
+                        <a href="project.php" class="btn-primary">
                             <span>View My Work</span>
                             <i class="fas fa-arrow-right"></i>
-                        </a>
-                        <a href="/contact" class="btn-secondary">
-                            <i class="fas fa-paper-plane"></i>
-                            <span>Hire Me</span>
                         </a>
                     </div>
 
                     <!-- Social Links -->
-                    <div class="animate-5" style="display: flex; gap: 0.75rem; align-items: center;">
-                        <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">Follow me:</span>
+                    <div class="social-links animate-5">
+                        <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">
+                            Follow me:
+                        </span>
+
                         <?php
                         $socials = [
-                            ['icon' => 'fab fa-github',    'url' => '#', 'label' => 'GitHub',   'color' => '#333'],
-                            ['icon' => 'fab fa-linkedin-in','url' => '#', 'label' => 'LinkedIn', 'color' => '#0077b5'],
-                            ['icon' => 'fab fa-twitter',   'url' => '#', 'label' => 'Twitter',  'color' => '#1da1f2'],
-                            ['icon' => 'fab fa-instagram', 'url' => '#', 'label' => 'Instagram','color' => '#e1306c'],
+                            ['icon' => 'fab fa-github',     'url' => 'https://github.com/mehdiAzizi6367', 'label' => 'GitHub'],
+                            ['icon' => 'fab fa-linkedin-in', 'url' => 'https://www.facebook.com/profile.php?id=100088910771928', 'label' => 'Facebook'],
+                            ['icon' => 'fa-brands fa-whatsapp',    'url' => 'https://wa.me/93770216367', 'label' => 'Whatapp'],
+                            ['icon' => 'fa-solid fa-briefcase',    'url' => 'https://www.fiverr.com/samiazizi6367', 'label' => 'Fiverr'],
                         ];
 
                         foreach ($socials as $s): ?>
-                            <a href="<?= $s['url'] ?>"
-                               aria-label="<?= $s['label'] ?>"
-                               data-tooltip="<?= $s['label'] ?>"
-                               style="
-                                   width: 40px; height: 40px;
-                                   border-radius: 12px;
-                                   display: flex;
-                                   align-items: center;
-                                   justify-content: center;
-                                   text-decoration: none;
-                                   font-size: 0.95rem;
-                                   transition: all 0.3s ease;
-                                   background: rgba(99,102,241,0.1);
-                                   color: #6366f1;
-                                   border: 1px solid rgba(99,102,241,0.2);
-                               "
-                               onmouseover="this.style.background='#6366f1'; this.style.color='white'; this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(99,102,241,0.4)'"
-                               onmouseout="this.style.background='rgba(99,102,241,0.1)'; this.style.color='#6366f1'; this.style.transform=''; this.style.boxShadow=''">
+                            <a href="<?= $s['url'] ?>" target="_blank"
+                            class="social-link"
+                            aria-label="<?= $s['label'] ?>"
+                            data-tooltip="<?= $s['label'] ?>">
                                 <i class="<?= $s['icon'] ?>"></i>
                             </a>
                         <?php endforeach; ?>
@@ -702,16 +976,19 @@
                 </div>
 
                 <!-- ===== CENTER - PROFILE IMAGE ===== -->
-                <div class="profile-wrapper" style="min-width: 300px;">
+                <div class="hero-center profile-wrapper">
 
                     <!-- Rotating Rings -->
                     <div class="profile-ring profile-ring-1">
-                        <!-- Dots on ring -->
                         <div class="profile-dot" style="top: -6px; left: 50%; transform: translateX(-50%);"></div>
                         <div class="profile-dot" style="bottom: -6px; left: 50%; transform: translateX(-50%);"></div>
                     </div>
                     <div class="profile-ring profile-ring-2">
-                        <div class="profile-dot" style="top: 50%; right: -6px; transform: translateY(-50%); background: linear-gradient(135deg, #a855f7, #8b5cf6);"></div>
+                        <div class="profile-dot" style="
+                            top: 50%; right: -6px;
+                            transform: translateY(-50%);
+                            background: linear-gradient(135deg, #a855f7, #8b5cf6);
+                        "></div>
                     </div>
 
                     <!-- Floating Tech Icons -->
@@ -730,157 +1007,142 @@
 
                     <!-- Profile Image -->
                     <div class="profile-img-container">
-                        <img src="assets/images/ahmad.png"
-                             alt="Sami ullah Azizi - Web Developer"
-                             onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 280 280%22><rect fill=%22%23f1f5f9%22 width=%22280%22 height=%22280%22/><circle cx=%22140%22 cy=%22100%22 r=%2260%22 fill=%22%23e2e8f0%22/><ellipse cx=%22140%22 cy=%22260%22 rx=%22100%22 ry=%2280%22 fill=%22%23e2e8f0%22/></svg>'">
+                        <img src="assets/images/samiullahAzizi.png"
+                            alt="Samiullah Azizi - Web Developer"
+                            onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 280 280%22><rect fill=%22%23f1f5f9%22 width=%22280%22 height=%22280%22/><circle cx=%22140%22 cy=%22100%22 r=%2260%22 fill=%22%23e2e8f0%22/><ellipse cx=%22140%22 cy=%22260%22 rx=%22100%22 ry=%2280%22 fill=%22%23e2e8f0%22/></svg>'">
                     </div>
                 </div>
 
                 <!-- ===== RIGHT CONTENT ===== -->
-                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="hero-right">
 
-                    <!-- Testimonial / Review Card -->
+                    <!-- Testimonial Card -->
                     <div class="testimonial-card reveal-right">
                         <div class="quote-icon">"</div>
 
-                        <!-- Stars -->
                         <div class="stars" style="font-size: 0.85rem; margin-bottom: 0.75rem;">
                             ★★★★★
                         </div>
 
-                        <!-- Quote -->
-                        <p style="font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.25rem; position: relative; z-index: 1;" id="reviewText">
-                            "Exceptional work! Azizi delivered our project on time with outstanding quality. 
-                             A true professional who understands client needs perfectly."
+                        <p style="
+                            font-size: 0.9rem;
+                            line-height: 1.7;
+                            margin-bottom: 1.25rem;
+                            position: relative;
+                            z-index: 1;
+                        " id="reviewText">
+                            "Exceptional work! Azizi delivered our project on time with
+                            outstanding quality. A true professional who understands
+                            client needs perfectly."
                         </p>
 
                         <!-- Client Info -->
-                        <div style="display: flex; align-items: center; gap: 0.75rem; position: relative; z-index: 1;">
-                            <div style="position: relative;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;
+                                    position: relative; z-index: 1; flex-wrap: wrap;">
+                            <div style="position: relative; flex-shrink: 0;">
                                 <img src="assets/images/Azizi log.png"
-                                     style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #6366f1;"
-                                     alt="Samim"
-                                     onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22><rect fill=%22%236366f1%22 width=%2244%22 height=%2244%22 rx=%2222%22/><text x=%2222%22 y=%2228%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2218%22 font-family=%22Poppins%22>S</text></svg>'">
-                                <div style="
-                                    position: absolute;
-                                    bottom: -2px; right: -2px;
-                                    width: 14px; height: 14px;
-                                    background: #22c55e;
-                                    border-radius: 50%;
-                                    border: 2px solid white;
-                                "></div>
+                                    class="client-avatar"
+                                    alt="Client"
+                                    onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22><rect fill=%22%236366f1%22 width=%2244%22 height=%2244%22 rx=%2222%22/><text x=%2222%22 y=%2228%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2218%22 font-family=%22Poppins%22>S</text></svg>'">
+                                <div class="online-dot"></div>
                             </div>
+
                             <div>
-                                <p style="font-weight: 700; font-size: 0.9rem;" id="clientName">Samim Ahmad</p>
-                                <p style="font-size: 0.75rem; color: #94a3b8;" id="clientRole">CEO, TechStart</p>
+                                <p style="font-weight: 700; font-size: 0.9rem;" id="clientName">
+                                    Samiullah Azizi
+                                </p>
+                                <p style="font-size: 0.75rem; color: #94a3b8;" id="clientRole">
+                                    CEO, TechStart
+                                </p>
                             </div>
-                            <div style="
-                                margin-left: auto;
-                                background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1));
-                                border: 1px solid rgba(99,102,241,0.2);
-                                border-radius: 8px;
-                                padding: 0.25rem 0.6rem;
-                                font-size: 0.7rem;
-                                color: #6366f1;
-                                font-weight: 600;
-                            ">Verified ✓</div>
+
+                            <div class="verified-badge">Verified ✓</div>
                         </div>
                     </div>
 
-                    <!-- Skills Preview -->
-                    <div class="reveal-right" style="transition-delay: 0.1s;">
-                        <div style="
-                            padding: 1.5rem;
-                            border-radius: 20px;
-                            transition: all 0.3s ease;
-                        " id="skillsCard">
-                            <div class="section-label" style="margin-bottom: 1rem;">Top Skills</div>
+                    <!-- Skills Card -->
+                    <div class="reveal-right skills-card" id="skillsCard"
+                        style="transition-delay: 0.1s;">
+                        <div class="section-label" style="margin-bottom: 1rem;">Top Skills</div>
 
-                            <?php
-                            $skills = [
-                                ['name' => 'HTML & CSS',    'level' => 95, 'icon' => '🎨'],
-                                ['name' => 'JavaScript',    'level' => 85, 'icon' => '⚡'],
-                                ['name' => 'PHP & MySQL',   'level' => 80, 'icon' => '🔧'],
-                                ['name' => 'React.js',      'level' => 75, 'icon' => '⚛️'],
-                            ];
+                        <?php
+                        $skills = [
+                            ['name' => 'HTML & CSS',  'level' => 95, 'icon' => '🎨'],
+                            ['name' => 'JavaScript',  'level' => 85, 'icon' => '⚡'],
+                            ['name' => 'PHP & MySQL', 'level' => 80, 'icon' => '🔧'],
+                        ];
 
-                            foreach ($skills as $i => $skill): ?>
-                                <div style="margin-bottom: <?= $i < count($skills)-1 ? '1rem' : '0' ?>;"
-                                     class="skill-item">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                                        <span style="font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem;">
-                                            <?= $skill['icon'] ?> <?= $skill['name'] ?>
-                                        </span>
-                                        <span style="font-size: 0.8rem; color: #6366f1; font-weight: 700;">
-                                            <?= $skill['level'] ?>%
-                                        </span>
-                                    </div>
-                                    <div class="skill-bar-track">
-                                        <div class="skill-bar-fill" data-width="<?= $skill['level'] ?>"></div>
+                        foreach ($skills as $i => $skill): ?>
+                            <div style="margin-bottom: <?= $i < count($skills)-1 ? '1rem' : '0' ?>;"
+                                class="skill-item">
+
+                                <div style="display: flex; justify-content: space-between;
+                                            align-items: center; margin-bottom: 0.35rem;">
+                                    <span style="font-size: 0.85rem; font-weight: 600;
+                                                display: flex; align-items: center; gap: 0.4rem;">
+                                        <?= $skill['icon'] ?> <?= $skill['name'] ?>
+                                    </span>
+                                    <span style="font-size: 0.8rem; color: #6366f1; font-weight: 700;">
+                                        <?= $skill['level'] ?>%
+                                    </span>
+                                </div>
+
+                                <div class="skill-bar-track">
+                                    <div class="skill-bar-fill"
+                                        data-width="<?= $skill['level'] ?>">
                                     </div>
                                 </div>
-                            <?php endforeach; ?>
-                        </div>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
                 </div>
-            </div>
 
-            <?php
-              echo getAllSettings()['site_name'];
-            
-          
-            ?>
+            </div>
+                
         
             <!-- ===== STATS ROW ===== -->
-            <div id='stat' style="
-                display: grid;
-                grid-template-columns: repeat(4,minmax(200px ,auto));
-                gap: 1.25rem;
-                margin-top: 3.5rem;
-            " class="reveal">
+           <div id='stat' style="
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                        gap: 1rem;
+                        margin-top: 3.5rem;
+                        padding: 0 1rem;
+                        width: 100%;
+                        box-sizing: border-box;
+                    " class="reveal">   
                 <?php
                 $stats = [
-                    ['value' => '3+',   'label' => 'Years Experience', 'icon' => 'fas fa-calendar-alt', 'color' => '#6366f1'],
-                    ['value' => '50+',  'label' => 'Projects Completed','icon' => 'fas fa-code',         'color' => '#8b5cf6'],
-                    ['value' => '30+',  'label' => 'Happy Clients',     'icon' => 'fas fa-smile',        'color' => '#a855f7'],
-                    ['value' => '100%', 'label' => 'Client Satisfaction','icon' => 'fas fa-star',        'color' => '#f59e0b'],
+                    ['value' => '3+',   'label' => 'Years Experience',  'icon' => 'fas fa-calendar-alt', 'color' => '#6366f1'],
+                    ['value' => '10+',  'label' => 'Projects Completed','icon' => 'fas fa-code',          'color' => '#8b5cf6'],
+                    ['value' => '30+',  'label' => 'Happy Clients',     'icon' => 'fas fa-smile',         'color' => '#a855f7'],
+                    ['value' => '100%', 'label' => 'Client Satisfaction','icon' => 'fas fa-star',         'color' => '#f59e0b'],
                 ];
-
-                foreach ($stats as $stat): ?>
+                foreach ($stats as $stat):
+                    $rawValue = rtrim($stat['value'], '+%');
+                    $suffix   = str_replace($rawValue, '', $stat['value']);
+                ?>
                     <div class="stat-card">
-                        <div style="
-                            width: 44px; height: 44px;
-                            border-radius: 12px;
-                            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1));
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            margin: 0 auto 0.75rem;
-                            color: <?= $stat['color'] ?>;
-                            font-size: 1.1rem;
-                        ">
+
+                        <!-- Icon -->
+                        <div class="stat-icon-wrapper" style="color: <?= $stat['color'] ?>;">
                             <i class="<?= $stat['icon'] ?>"></i>
                         </div>
-                        <div style="
-                            font-size: 2rem;
-                            font-weight: 800;
-                            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-                            -webkit-background-clip: text;
-                            -webkit-text-fill-color: transparent;
-                            background-clip: text;
-                            line-height: 1;
-                            margin-bottom: 0.4rem;
-                        " class="counter" data-target="<?= rtrim($stat['value'], '+%') ?>"
-                           data-suffix="<?= str_replace(rtrim($stat['value'], '+%'), '', $stat['value']) ?>">
+
+                        <!-- Counter Value -->
+                        <div class="stat-value counter"
+                            data-target="<?= $rawValue ?>"
+                            data-suffix="<?= $suffix ?>">
                             0
                         </div>
-                        <p style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">
-                            <?= $stat['label'] ?>
-                        </p>
+
+                        <!-- Label -->
+                        <p class="stat-label"><?= $stat['label'] ?></p>
+
                     </div>
                 <?php endforeach; ?>
+
             </div>
-        </div>
+            </div>
 
         <!-- Scroll Indicator -->
         <div class="scroll-indicator">

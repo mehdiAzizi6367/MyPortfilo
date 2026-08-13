@@ -716,7 +716,7 @@
             " id="heroStats">
                 <?php
                 $heroStats = [
-                    ['num'=>'2',   'label'=>'Projects Built'],
+                    ['num'=>'10',   'label'=>'Projects Built'],
                     ['num'=>'3+',  'label'=>'Years Coding'],
                     ['num'=>'100%','label'=>'Self-Made'],
                 ];
@@ -739,697 +739,1066 @@
     </section>
 
     <!-- =================== MAIN =================== -->
-    <main style="max-width:1200px; margin:0 auto; padding:3rem 1.5rem 5rem;">
+  <style>
+    /* ================================================
+       BASE
+    ================================================ */
+    * { box-sizing: border-box; }
 
-        <!-- ===== FILTER TABS ===== -->
-        <div class="filter-tabs reveal">
-            <button class="filter-btn active" data-filter="all" onclick="filterProjects(this,'all')">
-                <i class="fas fa-th" style="margin-right:0.4rem;"></i>All Projects
-            </button>
-            <button class="filter-btn" data-filter="web" onclick="filterProjects(this,'web')">
-                <i class="fas fa-globe" style="margin-right:0.4rem;"></i>Web App
-            </button>
-            <button class="filter-btn" data-filter="news" onclick="filterProjects(this,'news')">
-                <i class="fas fa-newspaper" style="margin-right:0.4rem;"></i>News Portal
-            </button>
-            <button class="filter-btn" data-filter="php" onclick="filterProjects(this,'php')">
-                <i class="fab fa-php" style="margin-right:0.4rem;"></i>PHP
-            </button>
-            <button class="filter-btn" data-filter="featured" onclick="filterProjects(this,'featured')">
-                <i class="fas fa-star" style="margin-right:0.4rem;"></i>Featured
-            </button>
+    main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 5rem;
+    }
+
+    /* ================================================
+       FILTER TABS
+    ================================================ */
+    .filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        justify-content: center;
+    }
+
+    .filter-btn {
+        white-space: nowrap;
+        font-size: clamp(0.75rem, 2vw, 0.88rem);
+    }
+
+    /* ================================================
+       FEATURED CARD INNER LAYOUT
+    ================================================ */
+    .featured-card {
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .featured-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Features grid inside card */
+    .feat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.4rem;
+    }
+
+    /* Action buttons row */
+    .action-btns {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 0.25rem;
+    }
+
+    /* ================================================
+       PROJECT DETAILS GRID (Deep Dive)
+    ================================================ */
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    /* ================================================
+       TECH GRID
+    ================================================ */
+    .tech-all-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 1rem;
+    }
+
+    /* ================================================
+       CTA BANNER
+    ================================================ */
+    .cta-section {
+        border-radius: 28px;
+        padding: 3rem 2.5rem;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-btns {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    /* ================================================
+       METRICS PILLS
+    ================================================ */
+    .metrics-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* ================================================
+       MOCK BROWSER
+    ================================================ */
+    .mock-browser {
+        width: 100%;
+        max-width: 380px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* ================================================
+       💻 LARGE TABLET  ≤ 1024px
+    ================================================ */
+    @media (max-width: 1024px) {
+
+        .tech-all-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .featured-inner {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+    }
+
+    /* ================================================
+       📱 TABLET  ≤ 900px
+    ================================================ */
+    @media (max-width: 900px) {
+
+        /* Featured card: stack visual on top */
+        .featured-inner {
+            grid-template-columns: 1fr !important;
+            direction: ltr !important;
+        }
+
+        /* Reset RTL trick for even cards */
+        .featured-inner > div {
+            direction: ltr !important;
+        }
+
+        /* Visual side full width */
+        .featured-inner > div:first-child {
+            min-height: 280px;
+        }
+
+        /* Features grid: 1 col on tablet */
+        .feat-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .tech-all-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .cta-section {
+            padding: 2.5rem 1.5rem;
+        }
+    }
+
+    /* ================================================
+       📱 MOBILE  ≤ 768px
+    ================================================ */
+    @media (max-width: 768px) {
+
+        main {
+            padding: 2rem 1rem 3rem;
+        }
+
+        /* Filter tabs scroll on mobile */
+        .filter-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+            gap: 0.5rem;
+            padding-bottom: 0.5rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            flex-shrink: 0;
+        }
+
+        /* Featured card full stack */
+        .featured-inner {
+            grid-template-columns: 1fr !important;
+        }
+
+        /* Content padding reduce */
+        .featured-inner > div {
+            padding: 1.5rem !important;
+            direction: ltr !important;
+        }
+
+        /* Featured badge position */
+        .featured-card > div[style*="position:absolute"] {
+            font-size: 0.6rem !important;
+        }
+
+        /* Title size */
+        .featured-inner h2 {
+            font-size: clamp(1.4rem, 5vw, 2rem) !important;
+        }
+
+        /* Features: 1 col on mobile */
+        .feat-grid {
+            grid-template-columns: 1fr !important;
+        }
+
+        /* Action buttons: wrap nicely */
+        .action-btns {
+            gap: 0.5rem;
+        }
+
+        .action-btns a,
+        .action-btns span,
+        .action-btns button {
+            padding: 0.65rem 1.2rem !important;
+            font-size: 0.82rem !important;
+        }
+
+        /* Details grid: stack */
+        .details-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.25rem;
+        }
+
+        /* Tech grid: 3 col */
+        .tech-all-grid {
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 0.75rem;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 2rem 1.25rem;
+            border-radius: 20px;
+        }
+
+        .cta-section h3 {
+            font-size: clamp(1.2rem, 5vw, 1.8rem) !important;
+        }
+
+        .cta-btns {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cta-btns a {
+            width: 100%;
+            max-width: 280px;
+            justify-content: center;
+        }
+
+        /* Glass card padding */
+        .glass-card {
+            padding: 1.25rem !important;
+        }
+
+        /* Mock browser shrink */
+        .mock-browser {
+            max-width: 100% !important;
+        }
+
+        /* Metrics pills wrap */
+        .metrics-row {
+            gap: 0.5rem;
+        }
+
+        .metrics-row > div {
+            font-size: 0.72rem !important;
+            padding: 0.4rem 0.75rem !important;
+        }
+    }
+
+    /* ================================================
+       📱 SMALL MOBILE  ≤ 480px
+    ================================================ */
+    @media (max-width: 480px) {
+
+        main {
+            padding: 1.5rem 0.75rem 2.5rem;
+        }
+
+        /* Featured card padding */
+        .featured-inner > div {
+            padding: 1.25rem !important;
+        }
+
+        /* Visual side height */
+        .featured-inner > div:first-child {
+            min-height: 220px !important;
+            padding: 1.5rem !important;
+        }
+
+        /* Emoji in mock browser */
+        .mock-browser-screen > div[style*="font-size:4.5rem"] {
+            font-size: 3rem !important;
+        }
+
+        /* Tech tags */
+        .tech-tag {
+            font-size: 0.72rem !important;
+            padding: 0.2rem 0.5rem !important;
+        }
+
+        /* Tech all grid: 3 col */
+        .tech-all-grid {
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 0.5rem;
+        }
+
+        .tech-item {
+            padding: 0.75rem 0.25rem !important;
+        }
+
+        .tech-item i {
+            font-size: 1.5rem !important;
+        }
+
+        /* Action buttons: full width stack */
+        .action-btns {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .action-btns a,
+        .action-btns span,
+        .action-btns button {
+            width: 100% !important;
+            justify-content: center !important;
+        }
+
+        /* Year/role badges wrap */
+        .badge-row {
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        /* Step items */
+        .step-item {
+            gap: 0.5rem !important;
+        }
+
+        .step-num {
+            width: 24px !important;
+            height: 24px !important;
+            font-size: 0.7rem !important;
+            flex-shrink: 0;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 1.75rem 1rem;
+            border-radius: 16px;
+        }
+
+        .cta-section h3 {
+            font-size: 1.2rem !important;
+        }
+
+        .cta-btns a {
+            font-size: 0.85rem !important;
+            padding: 0.75rem 1.25rem !important;
+        }
+    }
+
+    /* ================================================
+       📱 EXTRA SMALL  ≤ 360px
+    ================================================ */
+    @media (max-width: 360px) {
+
+        .tech-all-grid {
+            grid-template-columns: repeat(3, 1fr) !important;
+        }
+
+        .filter-btn {
+            font-size: 0.72rem !important;
+            padding: 0.4rem 0.75rem !important;
+        }
+
+        .featured-inner h2 {
+            font-size: 1.3rem !important;
+        }
+    }
+</style>
+
+<main style="max-width:1200px; margin:0 auto; padding:3rem 1.5rem 5rem;">
+
+    <!-- ===== FILTER TABS ===== -->
+    <div class="filter-tabs reveal">
+        <button class="filter-btn active" data-filter="all"
+                onclick="filterProjects(this,'all')">
+            <i class="fas fa-th" style="margin-right:0.4rem;"></i>All Projects
+        </button>
+        <button class="filter-btn" data-filter="web"
+                onclick="filterProjects(this,'web')">
+            <i class="fas fa-globe" style="margin-right:0.4rem;"></i>Web App
+        </button>
+        <button class="filter-btn" data-filter="news"
+                onclick="filterProjects(this,'news')">
+            <i class="fas fa-newspaper" style="margin-right:0.4rem;"></i>News Portal
+        </button>
+        <button class="filter-btn" data-filter="php"
+                onclick="filterProjects(this,'php')">
+            <i class="fab fa-php" style="margin-right:0.4rem;"></i>PHP
+        </button>
+        <button class="filter-btn" data-filter="featured"
+                onclick="filterProjects(this,'featured')">
+            <i class="fas fa-star" style="margin-right:0.4rem;"></i>Featured
+        </button>
+    </div>
+
+    <?php
+    $projects = [
+        [
+            'id'          => 'ketabtoon',
+            'title'       => 'Ketabtoon',
+            'subtitle'    => 'Online Book Platform',
+            'emoji'       => '📚',
+            'categories'  => ['all','web','php','featured'],
+            'status'      => 'Live',
+            'status_cls'  => 'status-live',
+            'featured'    => true,
+            'description' => 'Ketabtoon is a full-featured online book platform built entirely from scratch. Users can browse, search, and read books across multiple categories. The platform features a clean reading interface, user authentication, an admin dashboard for managing books and users, and a powerful search system.',
+            'long_desc'   => 'Built with PHP & MySQL on the backend, featuring dynamic filtering, pagination, a custom CMS for adding/editing books, and a responsive front-end. The reading experience is optimized for both desktop and mobile devices.',
+            'url'         => '#',
+            'github'      => 'https://github.com/mehdiAzizi6367',
+            'year'        => '2023',
+            'duration'    => '4 months',
+            'role'        => 'Full-Stack Developer',
+            'thumb_gradient' => 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'thumb_pattern'  => '#6366f1',
+            'features'    => [
+                'User registration & login system',
+                'Book browsing by category & genre',
+                'Full-text search with filters',
+                'Online reading interface',
+                'Admin dashboard (CRUD)',
+                'Responsive mobile design',
+                'Book rating & reviews',
+                'Pagination & lazy loading',
+            ],
+            'tech'        => [
+                ['name'=>'PHP',       'icon'=>'fab fa-php',       'color'=>'#8892be'],
+                ['name'=>'MySQL',     'icon'=>'fas fa-database',  'color'=>'#f59e0b'],
+                ['name'=>'HTML5',     'icon'=>'fab fa-html5',     'color'=>'#e34f26'],
+                ['name'=>'CSS3',      'icon'=>'fab fa-css3-alt',  'color'=>'#264de4'],
+                ['name'=>'JavaScript','icon'=>'fab fa-js',        'color'=>'#eab308'],
+                ['name'=>'Bootstrap', 'icon'=>'fab fa-bootstrap', 'color'=>'#7952b3'],
+            ],
+            'metrics'     => [
+                ['label'=>'Books','value'=>'200+','icon'=>'fas fa-book', 'color'=>'#6366f1'],
+                ['label'=>'Users','value'=>'50+', 'icon'=>'fas fa-users','color'=>'#8b5cf6'],
+                ['label'=>'Pages','value'=>'15+', 'icon'=>'fas fa-file', 'color'=>'#a855f7'],
+            ],
+            'challenges'  => [
+                'Building a smooth online reading experience',
+                'Implementing efficient full-text search',
+                'Designing a scalable database structure',
+                'Creating a user-friendly admin panel',
+            ],
+        ],
+        [
+            'id'          => 'arazkhat',
+            'title'       => 'Arazkhat Radio',
+            'subtitle'    => 'News Portal & Radio Website',
+            'emoji'       => '📻',
+            'categories'  => ['all','web','news','php','featured'],
+            'status'      => 'Live',
+            'status_cls'  => 'status-live',
+            'featured'    => true,
+            'description' => 'Arazkhat Radio is a professional news portal and radio station website. It delivers breaking news, political, social, and cultural articles to readers in Afghanistan. Features include a live radio stream player, news categories, breaking news ticker, and a full admin CMS to manage all content.',
+            'long_desc'   => 'The platform is built with PHP & MySQL and includes a real-time news ticker, category-based article management, featured news slider, and a built-in audio player for live radio streaming. SEO-optimized and fully responsive for mobile users.',
+            'url'         => '#',
+            'github'      => 'https://github.com/mehdiAzizi6367',
+            'year'        => '2024',
+            'duration'    => '3 months',
+            'role'        => 'Full-Stack Developer & Designer',
+            'thumb_gradient' => 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'thumb_pattern'  => '#a855f7',
+            'features'    => [
+                'Live radio stream player',
+                'Breaking news ticker',
+                'Category-based news system',
+                'Featured news slider',
+                'Full admin CMS panel',
+                'SEO-optimized articles',
+                'Image gallery & media',
+                'Comment system',
+            ],
+            'tech'        => [
+                ['name'=>'PHP',       'icon'=>'fab fa-php',       'color'=>'#8892be'],
+                ['name'=>'MySQL',     'icon'=>'fas fa-database',  'color'=>'#f59e0b'],
+                ['name'=>'HTML5',     'icon'=>'fab fa-html5',     'color'=>'#e34f26'],
+                ['name'=>'CSS3',      'icon'=>'fab fa-css3-alt',  'color'=>'#264de4'],
+                ['name'=>'JavaScript','icon'=>'fab fa-js',        'color'=>'#eab308'],
+                ['name'=>'jQuery',    'icon'=>'fas fa-code',      'color'=>'#0769ad'],
+                ['name'=>'laravel',   'icon'=>'fas fa-laravel',   'color'=>'#c33541'],
+            ],
+            'metrics'     => [
+                ['label'=>'Articles',  'value'=>'100+','icon'=>'fas fa-newspaper','color'=>'#f43f5e'],
+                ['label'=>'Categories','value'=>'8',   'icon'=>'fas fa-tags',     'color'=>'#8b5cf6'],
+                ['label'=>'Readers',   'value'=>'Daily','icon'=>'fas fa-eye',     'color'=>'#6366f1'],
+            ],
+            'challenges'  => [
+                'Integrating a live audio streaming player',
+                'Building a real-time breaking news ticker',
+                'Designing an intuitive CMS for editors',
+                'Optimizing performance for low-bandwidth users',
+            ],
+        ],
+    ];
+    ?>
+
+    <!-- ===== FEATURED PROJECTS ===== -->
+    <?php foreach ($projects as $idx => $p):
+        $isEven = $idx % 2 === 0;
+    ?>
+    <div class="featured-card reveal project-item"
+         data-categories='<?= json_encode($p["categories"]) ?>'
+         style="transition-delay: <?= $idx * 0.1 ?>s;">
+
+        <div class="shine"></div>
+
+        <!-- Featured badge -->
+        <div style="
+            position:absolute; top:1.25rem; left:1.25rem; z-index:10;
+            background:linear-gradient(135deg,#6366f1,#8b5cf6);
+            color:white; font-size:0.65rem; font-weight:700;
+            padding:0.25rem 0.7rem; border-radius:50px;
+            letter-spacing:0.06em; text-transform:uppercase;
+            display:flex; align-items:center; gap:0.35rem;
+            box-shadow:0 4px 12px rgba(99,102,241,0.4);
+        ">
+            <i class="fas fa-star" style="font-size:0.55rem;"></i>
+            Featured Project #<?= $idx+1 ?>
         </div>
 
-        <?php
-        /* ============================================================
-           PROJECT DATA
-        ============================================================ */
-        $projects = [
-            /* ── PROJECT 1: KETABTOON ── */
-            [
-                'id'          => 'ketabtoon',
-                'title'       => 'Ketabtoon',
-                'subtitle'    => 'Online Book Platform',
-                'emoji'       => '📚',
-                'categories'  => ['all','web','php','featured'],
-                'status'      => 'Live',
-                'status_cls'  => 'status-live',
-                'featured'    => true,
-                'description' => 'Ketabtoon is a full-featured online book platform built entirely from scratch. Users can browse, search, and read books across multiple categories. The platform features a clean reading interface, user authentication, an admin dashboard for managing books and users, and a powerful search system.',
-                'long_desc'   => 'Built with PHP & MySQL on the backend, featuring dynamic filtering, pagination, a custom CMS for adding/editing books, and a responsive front-end. The reading experience is optimized for both desktop and mobile devices.',
-                'url'         => '#',
-                'github'      => 'https://github.com/mehdiAzizi6367',
-                'year'        => '2023',
-                'duration'    => '4 months',
-                'role'        => 'Full-Stack Developer',
-                'thumb_gradient' => 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                'thumb_pattern'  => '#6366f1',
-                'features'    => [
-                    'User registration & login system',
-                    'Book browsing by category & genre',
-                    'Full-text search with filters',
-                    'Online reading interface',
-                    'Admin dashboard (CRUD)',
-                    'Responsive mobile design',
-                    'Book rating & reviews',
-                    'Pagination & lazy loading',
-                ],
-                'tech'        => [
-                    ['name'=>'PHP',        'icon'=>'fab fa-php',        'color'=>'#8892be'],
-                    ['name'=>'MySQL',       'icon'=>'fas fa-database',   'color'=>'#f59e0b'],
-                    ['name'=>'HTML5',       'icon'=>'fab fa-html5',      'color'=>'#e34f26'],
-                    ['name'=>'CSS3',        'icon'=>'fab fa-css3-alt',   'color'=>'#264de4'],
-                    ['name'=>'JavaScript',  'icon'=>'fab fa-js',         'color'=>'#eab308'],
-                    ['name'=>'Bootstrap',   'icon'=>'fab fa-bootstrap',  'color'=>'#7952b3'],
-                ],
-                'metrics'     => [
-                    ['label'=>'Books','value'=>'200+','icon'=>'fas fa-book','color'=>'#6366f1'],
-                    ['label'=>'Users','value'=>'50+', 'icon'=>'fas fa-users','color'=>'#8b5cf6'],
-                    ['label'=>'Pages','value'=>'15+', 'icon'=>'fas fa-file','color'=>'#a855f7'],
-                ],
-                'challenges'  => [
-                    'Building a smooth online reading experience',
-                    'Implementing efficient full-text search',
-                    'Designing a scalable database structure',
-                    'Creating a user-friendly admin panel',
-                ],
-            ],
+        <div class="featured-inner" style="<?= $isEven ? '' : 'direction:rtl;' ?>">
 
-            /* ── PROJECT 2: ARAZKHAT RADIO ── */
-            [
-                'id'          => 'arazkhat',
-                'title'       => 'Arazkhat Radio',
-                'subtitle'    => 'News Portal & Radio Website',
-                'emoji'       => '📻',
-                'categories'  => ['all','web','news','php','featured'],
-                'status'      => 'Live',
-                'status_cls'  => 'status-live',
-                'featured'    => true,
-                'description' => 'Arazkhat Radio is a professional news portal and radio station website. It delivers breaking news, political, social, and cultural articles to readers in Afghanistan. Features include a live radio stream player, news categories, breaking news ticker, and a full admin CMS to manage all content.',
-                'long_desc'   => 'The platform is built with PHP & MySQL and includes a real-time news ticker, category-based article management, featured news slider, and a built-in audio player for live radio streaming. SEO-optimized and fully responsive for mobile users.',
-                'url'         => '#',
-                'github'      => 'https://github.com/mehdiAzizi6367',
-                'year'        => '2024',
-                'duration'    => '3 months',
-                'role'        => 'Full-Stack Developer & Designer',
-                'thumb_gradient' => 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-                'thumb_pattern'  => '#a855f7',
-                'features'    => [
-                    'Live radio stream player',
-                    'Breaking news ticker',
-                    'Category-based news system',
-                    'Featured news slider',
-                    'Full admin CMS panel',
-                    'SEO-optimized articles',
-                    'Image gallery & media',
-                    'Comment system',
-                ],
-                'tech'        => [
-                    ['name'=>'PHP',        'icon'=>'fab fa-php',        'color'=>'#8892be'],
-                    ['name'=>'MySQL',       'icon'=>'fas fa-database',   'color'=>'#f59e0b'],
-                    ['name'=>'HTML5',       'icon'=>'fab fa-html5',      'color'=>'#e34f26'],
-                    ['name'=>'CSS3',        'icon'=>'fab fa-css3-alt',   'color'=>'#264de4'],
-                    ['name'=>'JavaScript',  'icon'=>'fab fa-js',         'color'=>'#eab308'],
-                    ['name'=>'jQuery',      'icon'=>'fas fa-code',       'color'=>'#0769ad'],
-                ],
-                'metrics'     => [
-                    ['label'=>'Articles',  'value'=>'100+','icon'=>'fas fa-newspaper','color'=>'#f43f5e'],
-                    ['label'=>'Categories','value'=>'8',   'icon'=>'fas fa-tags',     'color'=>'#8b5cf6'],
-                    ['label'=>'Readers',   'value'=>'Daily','icon'=>'fas fa-eye',     'color'=>'#6366f1'],
-                ],
-                'challenges'  => [
-                    'Integrating a live audio streaming player',
-                    'Building a real-time breaking news ticker',
-                    'Designing an intuitive CMS for editors',
-                    'Optimizing performance for low-bandwidth users',
-                ],
-            ],
-        ];
-        ?>
-
-        <!-- ===== FEATURED PROJECTS — detailed cards ===== -->
-        <?php foreach ($projects as $idx => $p):
-            $isEven = $idx % 2 === 0;
-        ?>
-        <div class="featured-card reveal project-item"
-             data-categories='<?= json_encode($p["categories"]) ?>'
-             style="transition-delay: <?= $idx * 0.1 ?>s;">
-
-            <div class="shine"></div>
-
-            <!-- Featured badge -->
+            <!-- VISUAL SIDE -->
             <div style="
-                position:absolute; top:1.25rem; left:1.25rem;
-                z-index:10;
-                background:linear-gradient(135deg,#6366f1,#8b5cf6);
-                color:white; font-size:0.65rem; font-weight:700;
-                padding:0.25rem 0.7rem; border-radius:50px;
-                letter-spacing:0.06em; text-transform:uppercase;
-                display:flex; align-items:center; gap:0.35rem;
-                box-shadow:0 4px 12px rgba(99,102,241,0.4);
+                padding:2.5rem;
+                background:<?= $p['thumb_gradient'] ?>;
+                display:flex; flex-direction:column;
+                align-items:center; justify-content:center;
+                gap:1.5rem; position:relative; overflow:hidden;
+                <?= $isEven ? '' : 'direction:ltr;' ?>
             ">
-                <i class="fas fa-star" style="font-size:0.55rem;"></i>
-                Featured Project #<?= $idx+1 ?>
-            </div>
+                <div style="position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.08);"></div>
+                <div style="position:absolute;bottom:-40px;left:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,0.06);"></div>
+                <div style="position:absolute;top:40%;left:60%;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>
 
-            <div class="featured-inner" style="<?= $isEven ? '' : 'direction:rtl;' ?>">
-
-                <!-- VISUAL SIDE -->
-                <div style="
-                    padding:2.5rem;
-                    background:<?= $p['thumb_gradient'] ?>;
-                    display:flex;
-                    flex-direction:column;
-                    align-items:center;
-                    justify-content:center;
-                    gap:1.5rem;
-                    position:relative;
-                    overflow:hidden;
-                    <?= $isEven ? '' : 'direction:ltr;' ?>
-                ">
-                    <!-- BG pattern circles -->
-                    <div style="position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:rgba(255,255,255,0.08);"></div>
-                    <div style="position:absolute; bottom:-40px; left:-40px; width:150px; height:150px; border-radius:50%; background:rgba(255,255,255,0.06);"></div>
-                    <div style="position:absolute; top:40%; left:60%; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.05);"></div>
-
-                    <!-- Mock Browser -->
-                    <div class="mock-browser" style="width:100%; max-width:380px; position:relative; z-index:1;">
-                        <div class="mock-browser-bar">
-                            <div class="browser-dots">
-                                <div class="browser-dot" style="background:#ef4444;"></div>
-                                <div class="browser-dot" style="background:#f59e0b;"></div>
-                                <div class="browser-dot" style="background:#22c55e;"></div>
-                            </div>
-                            <div class="browser-url">
-                                <?= $p['url'] === '#' ? 'www.' . strtolower($p['id']) . '.com' : $p['url'] ?>
-                            </div>
+                <!-- Mock Browser -->
+                <div class="mock-browser" style="width:100%; max-width:380px; position:relative; z-index:1;">
+                    <div class="mock-browser-bar">
+                        <div class="browser-dots">
+                            <div class="browser-dot" style="background:#ef4444;"></div>
+                            <div class="browser-dot" style="background:#f59e0b;"></div>
+                            <div class="browser-dot" style="background:#22c55e;"></div>
                         </div>
-                        <div class="mock-browser-screen" style="
-                            background:linear-gradient(135deg,
-                                <?= $p['thumb_gradient'] ?>);
-                        ">
-                            <!-- Grid lines inside -->
-                            <div style="
-                                position:absolute; inset:0;
-                                background-image:
-                                    linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),
-                                    linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);
-                                background-size:20px 20px;
-                            "></div>
-                            <!-- Center icon -->
-                            <div style="
-                                font-size:4.5rem;
-                                position:relative; z-index:1;
-                                filter:drop-shadow(0 8px 16px rgba(0,0,0,0.3));
-                                animation:floatIcon 3s ease-in-out infinite;
-                            "><?= $p['emoji'] ?></div>
-
-                            <!-- Fake UI elements -->
-                            <div style="position:absolute; bottom:0; left:0; right:0; padding:0.75rem;">
-                                <div style="height:6px; background:rgba(255,255,255,0.2); border-radius:3px; margin-bottom:0.4rem; width:80%;"></div>
-                                <div style="height:4px; background:rgba(255,255,255,0.12); border-radius:3px; width:60%;"></div>
-                            </div>
-                            <div style="position:absolute; top:0.75rem; right:0.75rem;">
-                                <div class="card-status <?= $p['status_cls'] ?>" style="backdrop-filter:none;">
-                                    ● <?= $p['status'] ?>
-                                </div>
+                        <div class="browser-url">
+                            <?= $p['url'] === '#' ? 'www.'.strtolower($p['id']).'.com' : $p['url'] ?>
+                        </div>
+                    </div>
+                    <div class="mock-browser-screen" style="
+                        background:linear-gradient(135deg, <?= $p['thumb_gradient'] ?>);
+                    ">
+                        <div style="
+                            position:absolute; inset:0;
+                            background-image:
+                                linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),
+                                linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);
+                            background-size:20px 20px;
+                        "></div>
+                        <div style="
+                            font-size:4.5rem; position:relative; z-index:1;
+                            filter:drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+                            animation:floatIcon 3s ease-in-out infinite;
+                        "><?= $p['emoji'] ?></div>
+                        <div style="position:absolute;bottom:0;left:0;right:0;padding:0.75rem;">
+                            <div style="height:6px;background:rgba(255,255,255,0.2);border-radius:3px;margin-bottom:0.4rem;width:80%;"></div>
+                            <div style="height:4px;background:rgba(255,255,255,0.12);border-radius:3px;width:60%;"></div>
+                        </div>
+                        <div style="position:absolute;top:0.75rem;right:0.75rem;">
+                            <div class="card-status <?= $p['status_cls'] ?>" style="backdrop-filter:none;">
+                                ● <?= $p['status'] ?>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Metrics pills -->
-                    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center; position:relative; z-index:1;">
-                        <?php foreach ($p['metrics'] as $m): ?>
-                            <div style="
-                                display:flex; align-items:center; gap:0.5rem;
-                                padding:0.5rem 1rem;
-                                border-radius:50px;
-                                background:rgba(255,255,255,0.15);
-                                border:1px solid rgba(255,255,255,0.25);
-                                color:white;
-                                font-size:0.8rem; font-weight:600;
-                                backdrop-filter:blur(8px);
-                            ">
-                                <i class="<?= $m['icon'] ?>" style="font-size:0.75rem;"></i>
-                                <span><?= $m['value'] ?> <?= $m['label'] ?></span>
+                <!-- Metrics -->
+                <div class="metrics-row">
+                    <?php foreach ($p['metrics'] as $m): ?>
+                        <div style="
+                            display:flex; align-items:center; gap:0.5rem;
+                            padding:0.5rem 1rem; border-radius:50px;
+                            background:rgba(255,255,255,0.15);
+                            border:1px solid rgba(255,255,255,0.25);
+                            color:white; font-size:0.8rem; font-weight:600;
+                            backdrop-filter:blur(8px);
+                        ">
+                            <i class="<?= $m['icon'] ?>" style="font-size:0.75rem;"></i>
+                            <span><?= $m['value'] ?> <?= $m['label'] ?></span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <!-- CONTENT SIDE -->
+            <div style="
+                padding:2.5rem;
+                display:flex; flex-direction:column;
+                gap:1.25rem; justify-content:center;
+                <?= $isEven ? '' : 'direction:ltr;' ?>
+            ">
+                <!-- Badges row -->
+                <div class="badge-row" style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                    <span style="
+                        font-size:0.72rem; font-weight:600;
+                        padding:0.25rem 0.75rem; border-radius:50px;
+                        background:rgba(99,102,241,0.1); color:#6366f1;
+                        border:1px solid rgba(99,102,241,0.2);
+                        display:flex; align-items:center; gap:0.35rem;
+                    ">
+                        <i class="fas fa-calendar" style="font-size:0.65rem;"></i>
+                        <?= $p['year'] ?>
+                    </span>
+                    <span style="
+                        font-size:0.72rem; font-weight:600;
+                        padding:0.25rem 0.75rem; border-radius:50px;
+                        background:rgba(34,197,94,0.1); color:#16a34a;
+                        border:1px solid rgba(34,197,94,0.2);
+                        display:flex; align-items:center; gap:0.35rem;
+                    ">
+                        <i class="fas fa-clock" style="font-size:0.65rem;"></i>
+                        <?= $p['duration'] ?>
+                    </span>
+                    <span style="
+                        font-size:0.72rem; font-weight:600;
+                        padding:0.25rem 0.75rem; border-radius:50px;
+                        background:rgba(245,158,11,0.1); color:#d97706;
+                        border:1px solid rgba(245,158,11,0.2);
+                        display:flex; align-items:center; gap:0.35rem;
+                        flex-shrink:0;
+                    ">
+                        <i class="fas fa-user-cog" style="font-size:0.65rem;"></i>
+                        <?= $p['role'] ?>
+                    </span>
+                </div>
+
+                <!-- Title -->
+                <div>
+                    <div style="font-size:0.75rem; color:#94a3b8; font-weight:500; margin-bottom:0.3rem;">
+                        <?= $p['subtitle'] ?>
+                    </div>
+                    <h2 style="font-size:clamp(1.4rem,3vw,2rem); font-weight:800; line-height:1.15; margin-bottom:0.75rem;">
+                        <?= $p['emoji'] ?> <span class="gradient-text"><?= $p['title'] ?></span>
+                    </h2>
+                    <p style="font-size:0.88rem; line-height:1.8;" class="proj-desc">
+                        <?= $p['description'] ?>
+                    </p>
+                </div>
+
+                <!-- Features -->
+                <div>
+                    <p style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#6366f1; margin-bottom:0.6rem;">
+                        Key Features
+                    </p>
+                    <div class="feat-grid">
+                        <?php foreach (array_slice($p['features'],0,6) as $feat): ?>
+                            <div style="display:flex; align-items:flex-start; gap:0.45rem; font-size:0.82rem; font-weight:500;"
+                                 class="feat-item">
+                                <i class="fas fa-check-circle"
+                                   style="color:#22c55e; margin-top:0.15rem; font-size:0.78rem; flex-shrink:0;"></i>
+                                <?= $feat ?>
                             </div>
                         <?php endforeach; ?>
                     </div>
                 </div>
 
-                <!-- CONTENT SIDE -->
-                <div style="
-                    padding:2.5rem;
-                    display:flex; flex-direction:column; gap:1.25rem;
-                    justify-content:center;
-                    <?= $isEven ? '' : 'direction:ltr;' ?>
-                ">
-                    <!-- Year + role -->
-                    <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-                        <span style="
-                            font-size:0.72rem; font-weight:600;
-                            padding:0.25rem 0.75rem; border-radius:50px;
-                            background:rgba(99,102,241,0.1); color:#6366f1;
-                            border:1px solid rgba(99,102,241,0.2);
-                            display:flex; align-items:center; gap:0.35rem;
-                        ">
-                            <i class="fas fa-calendar" style="font-size:0.65rem;"></i>
-                            <?= $p['year'] ?>
-                        </span>
-                        <span style="
-                            font-size:0.72rem; font-weight:600;
-                            padding:0.25rem 0.75rem; border-radius:50px;
-                            background:rgba(34,197,94,0.1); color:#16a34a;
-                            border:1px solid rgba(34,197,94,0.2);
-                            display:flex; align-items:center; gap:0.35rem;
-                        ">
-                            <i class="fas fa-clock" style="font-size:0.65rem;"></i>
-                            <?= $p['duration'] ?>
-                        </span>
-                        <span style="
-                            font-size:0.72rem; font-weight:600;
-                            padding:0.25rem 0.75rem; border-radius:50px;
-                            background:rgba(245,158,11,0.1); color:#d97706;
-                            border:1px solid rgba(245,158,11,0.2);
-                            display:flex; align-items:center; gap:0.35rem;
-                        ">
-                            <i class="fas fa-user-cog" style="font-size:0.65rem;"></i>
-                            <?= $p['role'] ?>
-                        </span>
+                <!-- Tech stack -->
+                <div>
+                    <p style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#6366f1; margin-bottom:0.6rem;">
+                        Tech Stack
+                    </p>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <?php foreach ($p['tech'] as $t): ?>
+                            <div class="tech-tag" data-tip="<?= $t['name'] ?>">
+                                <i class="<?= $t['icon'] ?>" style="color:<?= $t['color'] ?>;"></i>
+                                <?= $t['name'] ?>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
+                </div>
 
-                    <!-- Title -->
-                    <div>
-                        <div style="font-size:0.75rem; color:#94a3b8; font-weight:500; margin-bottom:0.3rem;">
-                            <?= $p['subtitle'] ?>
-                        </div>
-                        <h2 style="font-size:2rem; font-weight:800; line-height:1.15; margin-bottom:0.75rem;">
-                            <?= $p['emoji'] ?> <span class="gradient-text"><?= $p['title'] ?></span>
-                        </h2>
-                        <p style="font-size:0.88rem; line-height:1.8;" class="proj-desc">
-                            <?= $p['description'] ?>
-                        </p>
-                    </div>
-
-                    <!-- Features -->
-                    <div>
-                        <p style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#6366f1; margin-bottom:0.6rem;">
-                            Key Features
-                        </p>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem;">
-                            <?php foreach (array_slice($p['features'],0,6) as $feat): ?>
-                                <div style="
-                                    display:flex; align-items:flex-start; gap:0.45rem;
-                                    font-size:0.82rem; font-weight:500;
-                                " class="feat-item">
-                                    <i class="fas fa-check-circle"
-                                       style="color:#22c55e; margin-top:0.15rem; font-size:0.78rem; flex-shrink:0;"></i>
-                                    <?= $feat ?>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-
-                    <!-- Tech stack -->
-                    <div>
-                        <p style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#6366f1; margin-bottom:0.6rem;">
-                            Tech Stack
-                        </p>
-                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <?php foreach ($p['tech'] as $t): ?>
-                                <div class="tech-tag" data-tip="<?= $t['name'] ?>">
-                                    <i class="<?= $t['icon'] ?>" style="color:<?= $t['color'] ?>;"></i>
-                                    <?= $t['name'] ?>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-
-                    <!-- Action Buttons -->
-                    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.25rem;">
-                        <?php if ($p['url'] !== '#'): ?>
-                            <a href="<?= $p['url'] ?>"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               style="
-                                   display:inline-flex; align-items:center; gap:0.5rem;
-                                   padding:0.75rem 1.6rem;
-                                   background:linear-gradient(135deg,#6366f1,#8b5cf6);
-                                   color:white; border-radius:50px;
-                                   font-weight:600; font-size:0.88rem;
-                                   text-decoration:none;
-                                   transition:all 0.3s ease;
-                                   font-family:'Poppins',sans-serif;
-                               "
-                               onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 26px rgba(99,102,241,0.5)'"
-                               onmouseout="this.style.transform=''; this.style.boxShadow=''">
-                                <i class="fas fa-external-link-alt"></i>
-                                <span>Live Demo</span>
-                            </a>
-                        <?php else: ?>
-                            <span style="
-                                display:inline-flex; align-items:center; gap:0.5rem;
-                                padding:0.75rem 1.6rem;
-                                background:linear-gradient(135deg,#6366f1,#8b5cf6);
-                                color:white; border-radius:50px;
-                                font-weight:600; font-size:0.88rem;
-                                opacity:0.7; cursor:not-allowed;
-                            ">
-                                <i class="fas fa-lock"></i>
-                                <span>Private Project</span>
-                            </span>
-                        <?php endif; ?>
-
-                        <a href="<?= $p['github'] ?>"
-                           target="_blank"
-                           rel="noopener noreferrer"
+                <!-- Action Buttons -->
+                <div class="action-btns">
+                    <?php if ($p['url'] !== '#'): ?>
+                        <a href="<?= $p['url'] ?>"
+                           target="_blank" rel="noopener noreferrer"
                            style="
                                display:inline-flex; align-items:center; gap:0.5rem;
                                padding:0.75rem 1.6rem;
-                               border-radius:50px;
+                               background:linear-gradient(135deg,#6366f1,#8b5cf6);
+                               color:white; border-radius:50px;
                                font-weight:600; font-size:0.88rem;
-                               text-decoration:none;
-                               transition:all 0.3s ease;
+                               text-decoration:none; transition:all 0.3s ease;
                                font-family:'Poppins',sans-serif;
-                               border:2px solid;
-                           " class="github-btn"
-                           onmouseover="this.style.transform='translateY(-3px)'; this.style.borderColor='#6366f1'; this.style.color='#6366f1'"
-                           onmouseout="this.style.transform=''; this.style.borderColor=''; this.style.color=''">
-                            <i class="fab fa-github"></i>
-                            <span>GitHub</span>
+                           "
+                           onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 26px rgba(99,102,241,0.5)'"
+                           onmouseout="this.style.transform=''; this.style.boxShadow=''">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Live Demo</span>
                         </a>
-
-                        <button onclick="openDetails('<?= $p['id'] ?>')"
-                                style="
-                                    display:inline-flex; align-items:center; gap:0.5rem;
-                                    padding:0.75rem 1.6rem;
-                                    border-radius:50px;
-                                    font-weight:600; font-size:0.88rem;
-                                    cursor:pointer;
-                                    font-family:'Poppins',sans-serif;
-                                    border:2px solid rgba(99,102,241,0.3);
-                                    background:rgba(99,102,241,0.08);
-                                    color:#6366f1;
-                                    transition:all 0.3s ease;
-                                "
-                                onmouseover="this.style.background='rgba(99,102,241,0.15)'; this.style.transform='translateY(-3px)'"
-                                onmouseout="this.style.background='rgba(99,102,241,0.08)'; this.style.transform=''">
-                            <i class="fas fa-info-circle"></i>
-                            <span>Details</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <?php endforeach; ?>
-
-        <!-- ===== PROJECT DETAILS SECTION ===== -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:2rem;">
-
-            <!-- Ketabtoon Deep Dive -->
-            <div class="glass-card reveal-left" id="details-ketabtoon">
-                <div class="glass-card-top" style="background:linear-gradient(90deg,#667eea,#764ba2);"></div>
-
-                <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem;">
-                    <div style="
-                        width:50px; height:50px; border-radius:16px;
-                        background:linear-gradient(135deg,#667eea,#764ba2);
-                        display:flex; align-items:center; justify-content:center;
-                        font-size:1.5rem;
-                    ">📚</div>
-                    <div>
-                        <h3 style="font-size:1.1rem; font-weight:700;">Ketabtoon</h3>
-                        <p style="font-size:0.78rem; color:#6366f1; font-weight:500;">Development Journey</p>
-                    </div>
-                </div>
-
-                <p style="font-size:0.85rem; line-height:1.8; margin-bottom:1.25rem;" class="card-desc">
-                    Ketabtoon started as a personal challenge — to build a full book platform 
-                    without any tutorials or templates. Every line of code was written by me, 
-                    from the database schema to the reading interface.
-                </p>
-
-                <!-- Challenges -->
-                <div style="margin-bottom:1.25rem;">
-                    <p style="font-size:0.78rem; font-weight:700; color:#6366f1; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">
-                        Challenges Solved
-                    </p>
-                    <?php
-                    $ketabtoonChallenges = [
-                        ['c'=>'Smooth online reading experience', 'sol'=>'Custom JS page-flip with CSS transforms'],
-                        ['c'=>'Efficient full-text search',       'sol'=>'MySQL FULLTEXT index with MATCH/AGAINST'],
-                        ['c'=>'Scalable database structure',      'sol'=>'Normalized schema with 8 related tables'],
-                        ['c'=>'Admin panel usability',            'sol'=>'Built custom CRUD with role-based access'],
-                    ];
-                    foreach ($ketabtoonChallenges as $i => $ch): ?>
-                        <div class="step-item">
-                            <div class="step-num"><?= $i+1 ?></div>
-                            <div>
-                                <p style="font-size:0.83rem; font-weight:600; margin-bottom:0.2rem;">
-                                    <?= $ch['c'] ?>
-                                </p>
-                                <p style="font-size:0.78rem;" class="step-sol">
-                                    ✅ <?= $ch['sol'] ?>
-                                </p>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-
-                <!-- Progress indicators -->
-                <div>
-                    <p style="font-size:0.78rem; font-weight:700; color:#6366f1; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">
-                        Project Completion
-                    </p>
-                    <?php
-                    $ketabtoonProgress = [
-                        ['label'=>'Frontend UI',    'pct'=>95],
-                        ['label'=>'Backend/PHP',    'pct'=>90],
-                        ['label'=>'Admin Panel',    'pct'=>88],
-                        ['label'=>'Performance',    'pct'=>80],
-                    ];
-                    foreach ($ketabtoonProgress as $pr): ?>
-                        <div style="margin-bottom:0.75rem;">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
-                                <span style="font-size:0.8rem; font-weight:600;"><?= $pr['label'] ?></span>
-                                <span style="font-size:0.78rem; color:#6366f1; font-weight:700;"><?= $pr['pct'] ?>%</span>
-                            </div>
-                            <div style="height:7px; border-radius:50px; overflow:hidden;" class="bar-track">
-                                <div style="
-                                    height:100%; width:0%;
-                                    background:linear-gradient(90deg,#667eea,#764ba2);
-                                    border-radius:50px;
-                                    transition:width 1.5s cubic-bezier(0.4,0,0.2,1);
-                                    position:relative; overflow:hidden;
-                                " class="skill-bar-fill"
-                                   data-width="<?= $pr['pct'] ?>">
-                                    <div style="
-                                        position:absolute; inset:0;
-                                        background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
-                                        animation:shimmer 2s ease infinite;
-                                    "></div>
-                                </div>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-
-            <!-- Arazkhat Deep Dive -->
-            <div class="glass-card reveal-right" id="details-arazkhat">
-                <div class="glass-card-top" style="background:linear-gradient(90deg,#f093fb,#f5576c);"></div>
-
-                <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem;">
-                    <div style="
-                        width:50px; height:50px; border-radius:16px;
-                        background:linear-gradient(135deg,#f093fb,#f5576c);
-                        display:flex; align-items:center; justify-content:center;
-                        font-size:1.5rem;
-                    ">📻</div>
-                    <div>
-                        <h3 style="font-size:1.1rem; font-weight:700;">Arazkhat Radio</h3>
-                        <p style="font-size:0.78rem; color:#f43f5e; font-weight:500;">Development Journey</p>
-                    </div>
-                </div>
-
-                <p style="font-size:0.85rem; line-height:1.8; margin-bottom:1.25rem;" class="card-desc">
-                    Arazkhat Radio was a complex project combining a news platform with a 
-                    live radio streaming website. The biggest challenge was integrating audio 
-                    streaming with a content-heavy news portal while keeping performance high.
-                </p>
-
-                <!-- Challenges -->
-                <div style="margin-bottom:1.25rem;">
-                    <p style="font-size:0.78rem; font-weight:700; color:#f43f5e; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">
-                        Challenges Solved
-                    </p>
-                    <?php
-                    $arazkhatChallenges = [
-                        ['c'=>'Live audio streaming',         'sol'=>'HTML5 audio API with custom controls'],
-                        ['c'=>'Real-time news ticker',        'sol'=>'CSS animations + PHP data injection'],
-                        ['c'=>'Editor-friendly CMS',          'sol'=>'WYSIWYG editor with media uploader'],
-                        ['c'=>'Low-bandwidth performance',    'sol'=>'Image lazy loading + minified assets'],
-                    ];
-                    foreach ($arazkhatChallenges as $i => $ch): ?>
-                        <div class="step-item">
-                            <div class="step-num"
-                                 style="background:linear-gradient(135deg,#f093fb,#f5576c);">
-                                <?= $i+1 ?>
-                            </div>
-                            <div>
-                                <p style="font-size:0.83rem; font-weight:600; margin-bottom:0.2rem;">
-                                    <?= $ch['c'] ?>
-                                </p>
-                                <p style="font-size:0.78rem;" class="step-sol">
-                                    ✅ <?= $ch['sol'] ?>
-                                </p>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-
-                <!-- Progress indicators -->
-                <div>
-                    <p style="font-size:0.78rem; font-weight:700; color:#f43f5e; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">
-                        Project Completion
-                    </p>
-                    <?php
-                    $arazkhatProgress = [
-                        ['label'=>'News Portal',     'pct'=>95],
-                        ['label'=>'Radio Player',    'pct'=>85],
-                        ['label'=>'CMS Panel',       'pct'=>90],
-                        ['label'=>'Mobile Friendly', 'pct'=>88],
-                    ];
-                    foreach ($arazkhatProgress as $pr): ?>
-                        <div style="margin-bottom:0.75rem;">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
-                                <span style="font-size:0.8rem; font-weight:600;"><?= $pr['label'] ?></span>
-                                <span style="font-size:0.78rem; color:#f43f5e; font-weight:700;"><?= $pr['pct'] ?>%</span>
-                            </div>
-                            <div style="height:7px; border-radius:50px; overflow:hidden;" class="bar-track">
-                                <div style="
-                                    height:100%; width:0%;
-                                    background:linear-gradient(90deg,#f093fb,#f5576c);
-                                    border-radius:50px;
-                                    transition:width 1.5s cubic-bezier(0.4,0,0.2,1);
-                                    position:relative; overflow:hidden;
-                                " class="skill-bar-fill"
-                                   data-width="<?= $pr['pct'] ?>">
-                                    <div style="
-                                        position:absolute; inset:0;
-                                        background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
-                                        animation:shimmer 2s ease infinite;
-                                    "></div>
-                                </div>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== TECH USED ACROSS ALL PROJECTS ===== -->
-        <div class="glass-card reveal" style="margin-bottom:2rem; padding:2.5rem;">
-            <div class="glass-card-top"></div>
-
-            <div style="text-align:center; margin-bottom:2rem;">
-                <div class="section-label" style="justify-content:center;">Technologies</div>
-                <h3 style="font-size:1.4rem; font-weight:800;">
-                    Tools & Tech Used in My Projects
-                </h3>
-            </div>
-
-            <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:1rem;">
-                <?php
-                $allTech = [
-                    ['name'=>'PHP',        'icon'=>'fab fa-php',        'color'=>'#8892be', 'level'=>88],
-                    ['name'=>'MySQL',       'icon'=>'fas fa-database',   'color'=>'#f59e0b', 'level'=>82],
-                    ['name'=>'HTML5',       'icon'=>'fab fa-html5',      'color'=>'#e34f26', 'level'=>95],
-                    ['name'=>'CSS3',        'icon'=>'fab fa-css3-alt',   'color'=>'#264de4', 'level'=>90],
-                    ['name'=>'JavaScript',  'icon'=>'fab fa-js-square',  'color'=>'#eab308', 'level'=>85],
-                    ['name'=>'Bootstrap',   'icon'=>'fab fa-bootstrap',  'color'=>'#7952b3', 'level'=>80],
-                    ['name'=>'jQuery',      'icon'=>'fas fa-code',       'color'=>'#0769ad', 'level'=>78],
-                    ['name'=>'Git',         'icon'=>'fab fa-git-alt',    'color'=>'#f97316', 'level'=>75],
-                    ['name'=>'GitHub',      'icon'=>'fab fa-github',     'color'=>'#6366f1', 'level'=>80],
-                    ['name'=>'VS Code',     'icon'=>'fas fa-terminal',   'color'=>'#06b6d4', 'level'=>92],
-                    ['name'=>'Figma',       'icon'=>'fab fa-figma',      'color'=>'#a855f7', 'level'=>70],
-                    ['name'=>'React',       'icon'=>'fab fa-react',      'color'=>'#61dafb', 'level'=>75],
-                ];
-                foreach ($allTech as $t): ?>
-                    <div style="
-                        text-align:center; padding:1.25rem 0.5rem;
-                        border-radius:16px; cursor:default;
-                        transition:all 0.3s ease;
-                        border:1px solid transparent;
-                    " class="tech-item"
-                       data-tip="<?= $t['name'] ?>: <?= $t['level'] ?>%">
-                        <i class="<?= $t['icon'] ?>"
-                           style="font-size:2rem; color:<?= $t['color'] ?>; margin-bottom:0.5rem; display:block; transition:transform 0.3s ease;"></i>
-                        <span style="font-size:0.72rem; font-weight:600; display:block; color:#94a3b8;">
-                            <?= $t['name'] ?>
+                    <?php else: ?>
+                        <span style="
+                            display:inline-flex; align-items:center; gap:0.5rem;
+                            padding:0.75rem 1.6rem;
+                            background:linear-gradient(135deg,#6366f1,#8b5cf6);
+                            color:white; border-radius:50px;
+                            font-weight:600; font-size:0.88rem;
+                            opacity:0.7; cursor:not-allowed;
+                        ">
+                            <i class="fas fa-lock"></i>
+                            <span>Private Project</span>
                         </span>
+                    <?php endif; ?>
+
+                    <a href="<?= $p['github'] ?>"
+                       target="_blank" rel="noopener noreferrer"
+                       style="
+                           display:inline-flex; align-items:center; gap:0.5rem;
+                           padding:0.75rem 1.6rem; border-radius:50px;
+                           font-weight:600; font-size:0.88rem;
+                           text-decoration:none; transition:all 0.3s ease;
+                           font-family:'Poppins',sans-serif; border:2px solid;
+                       " class="github-btn"
+                       onmouseover="this.style.transform='translateY(-3px)'; this.style.borderColor='#6366f1'; this.style.color='#6366f1'"
+                       onmouseout="this.style.transform=''; this.style.borderColor=''; this.style.color=''">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+
+                    <button onclick="openDetails('<?= $p['id'] ?>')"
+                            style="
+                                display:inline-flex; align-items:center; gap:0.5rem;
+                                padding:0.75rem 1.6rem; border-radius:50px;
+                                font-weight:600; font-size:0.88rem;
+                                cursor:pointer; font-family:'Poppins',sans-serif;
+                                border:2px solid rgba(99,102,241,0.3);
+                                background:rgba(99,102,241,0.08); color:#6366f1;
+                                transition:all 0.3s ease;
+                            "
+                            onmouseover="this.style.background='rgba(99,102,241,0.15)'; this.style.transform='translateY(-3px)'"
+                            onmouseout="this.style.background='rgba(99,102,241,0.08)'; this.style.transform=''">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Details</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endforeach; ?>
+
+    <!-- ===== PROJECT DETAILS SECTION ===== -->
+    <div class="details-grid">
+
+        <!-- Ketabtoon Deep Dive -->
+        <div class="glass-card reveal-left" id="details-ketabtoon">
+            <div class="glass-card-top" style="background:linear-gradient(90deg,#667eea,#764ba2);"></div>
+
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+                <div style="
+                    width:50px; height:50px; border-radius:16px;
+                    background:linear-gradient(135deg,#667eea,#764ba2);
+                    display:flex; align-items:center; justify-content:center;
+                    font-size:1.5rem; flex-shrink:0;
+                ">📚</div>
+                <div>
+                    <h3 style="font-size:1.1rem; font-weight:700;">Ketabtoon</h3>
+                    <p style="font-size:0.78rem; color:#6366f1; font-weight:500;">Development Journey</p>
+                </div>
+            </div>
+
+            <p style="font-size:0.85rem; line-height:1.8; margin-bottom:1.25rem;" class="card-desc">
+                Ketabtoon started as a personal challenge — to build a full book platform
+                without any tutorials or templates. Every line of code was written by me,
+                from the database schema to the reading interface.
+            </p>
+
+            <div style="margin-bottom:1.25rem;">
+                <p style="font-size:0.78rem; font-weight:700; color:#6366f1; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">
+                    Challenges Solved
+                </p>
+                <?php
+                $ketabtoonChallenges = [
+                    ['c'=>'Smooth online reading experience','sol'=>'Custom JS page-flip with CSS transforms'],
+                    ['c'=>'Efficient full-text search',      'sol'=>'MySQL FULLTEXT index with MATCH/AGAINST'],
+                    ['c'=>'Scalable database structure',     'sol'=>'Normalized schema with 8 related tables'],
+                    ['c'=>'Admin panel usability',           'sol'=>'Built custom CRUD with role-based access'],
+                ];
+                foreach ($ketabtoonChallenges as $i => $ch): ?>
+                    <div class="step-item">
+                        <div class="step-num"><?= $i+1 ?></div>
+                        <div>
+                            <p style="font-size:0.83rem; font-weight:600; margin-bottom:0.2rem;">
+                                <?= $ch['c'] ?>
+                            </p>
+                            <p style="font-size:0.78rem;" class="step-sol">
+                                ✅ <?= $ch['sol'] ?>
+                            </p>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
+            <div>
+                <p style="font-size:0.78rem; font-weight:700; color:#6366f1; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">
+                    Project Completion
+                </p>
+                <?php
+                $ketabtoonProgress = [
+                    ['label'=>'Frontend UI', 'pct'=>95],
+                    ['label'=>'Backend/PHP', 'pct'=>90],
+                    ['label'=>'Admin Panel', 'pct'=>88],
+                    ['label'=>'Performance', 'pct'=>80],
+                ];
+                foreach ($ketabtoonProgress as $pr): ?>
+                    <div style="margin-bottom:0.75rem;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                            <span style="font-size:0.8rem; font-weight:600;"><?= $pr['label'] ?></span>
+                            <span style="font-size:0.78rem; color:#6366f1; font-weight:700;"><?= $pr['pct'] ?>%</span>
+                        </div>
+                        <div style="height:7px; border-radius:50px; overflow:hidden;" class="bar-track">
+                            <div style="
+                                height:100%; width:0%;
+                                background:linear-gradient(90deg,#667eea,#764ba2);
+                                border-radius:50px;
+                                transition:width 1.5s cubic-bezier(0.4,0,0.2,1);
+                                position:relative; overflow:hidden;
+                            " class="skill-bar-fill" data-width="<?= $pr['pct'] ?>">
+                                <div style="
+                                    position:absolute; inset:0;
+                                    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
+                                    animation:shimmer 2s ease infinite;
+                                "></div>
+                            </div>
+                        </div>
                     </div>
                 <?php endforeach; ?>
             </div>
         </div>
 
-        <!-- ===== CTA BANNER ===== -->
-        <div class="reveal" style="
-            border-radius:28px;
-            padding:3rem 2.5rem;
-            background:linear-gradient(135deg,#6366f1,#8b5cf6,#a855f7);
-            text-align:center;
-            position:relative; overflow:hidden;
-        ">
-            <div style="position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.07);"></div>
-            <div style="position:absolute;bottom:-40px;left:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>
+        <!-- Arazkhat Deep Dive -->
+        <div class="glass-card reveal-right" id="details-arazkhat">
+            <div class="glass-card-top" style="background:linear-gradient(90deg,#f093fb,#f5576c);"></div>
 
-            <div style="position:relative; z-index:1;">
-                <p style="font-size:0.8rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:0.75rem;">
-                    Like What You See?
-                </p>
-                <h3 style="font-size:2rem; font-weight:800; color:white; margin-bottom:1rem; line-height:1.2;">
-                    Want Me to Build Your Project? 🚀
-                </h3>
-                <p style="font-size:0.92rem; color:rgba(255,255,255,0.8); max-width:460px; margin:0 auto 2rem; line-height:1.7;">
-                    I'm currently available for freelance projects. 
-                    Let's discuss your idea and bring it to life!
-                </p>
-                <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-                    <a href="contact.php"
-                       style="
-                           display:inline-flex; align-items:center; gap:0.6rem;
-                           padding:0.85rem 2rem;
-                           background:white; color:#6366f1;
-                           border-radius:50px; font-weight:700;
-                           font-size:0.9rem; text-decoration:none;
-                           transition:all 0.3s ease; font-family:'Poppins',sans-serif;
-                       "
-                       onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.2)'"
-                       onmouseout="this.style.transform=''; this.style.boxShadow=''">
-                        <i class="fas fa-paper-plane"></i>
-                        <span>Start a Project</span>
-                    </a>
-                    <a href="about.php"
-                       style="
-                           display:inline-flex; align-items:center; gap:0.6rem;
-                           padding:0.85rem 2rem;
-                           background:rgba(255,255,255,0.15); color:white;
-                           border-radius:50px; font-weight:600;
-                           font-size:0.9rem; text-decoration:none;
-                           border:2px solid rgba(255,255,255,0.3);
-                           transition:all 0.3s ease; font-family:'Poppins',sans-serif;
-                       "
-                       onmouseover="this.style.background='rgba(255,255,255,0.25)'; this.style.transform='translateY(-3px)'"
-                       onmouseout="this.style.background='rgba(255,255,255,0.15)'; this.style.transform=''">
-                        <i class="fas fa-user"></i>
-                        <span>About Me</span>
-                    </a>
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+                <div style="
+                    width:50px; height:50px; border-radius:16px;
+                    background:linear-gradient(135deg,#f093fb,#f5576c);
+                    display:flex; align-items:center; justify-content:center;
+                    font-size:1.5rem; flex-shrink:0;
+                ">📻</div>
+                <div>
+                    <h3 style="font-size:1.1rem; font-weight:700;">Arazkhat Radio</h3>
+                    <p style="font-size:0.78rem; color:#f43f5e; font-weight:500;">Development Journey</p>
                 </div>
             </div>
-        </div>
-    </main>
 
+            <p style="font-size:0.85rem; line-height:1.8; margin-bottom:1.25rem;" class="card-desc">
+                Arazkhat Radio was a complex project combining a news platform with a
+                live radio streaming website. The biggest challenge was integrating audio
+                streaming with a content-heavy news portal while keeping performance high.
+            </p>
+
+            <div style="margin-bottom:1.25rem;">
+                <p style="font-size:0.78rem; font-weight:700; color:#f43f5e; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">
+                    Challenges Solved
+                </p>
+                <?php
+                $arazkhatChallenges = [
+                    ['c'=>'Live audio streaming',      'sol'=>'HTML5 audio API with custom controls'],
+                    ['c'=>'Real-time news ticker',     'sol'=>'CSS animations + PHP data injection'],
+                    ['c'=>'Editor-friendly CMS',       'sol'=>'WYSIWYG editor with media uploader'],
+                    ['c'=>'Low-bandwidth performance', 'sol'=>'Image lazy loading + minified assets'],
+                ];
+                foreach ($arazkhatChallenges as $i => $ch): ?>
+                    <div class="step-item">
+                        <div class="step-num"
+                             style="background:linear-gradient(135deg,#f093fb,#f5576c);">
+                            <?= $i+1 ?>
+                        </div>
+                        <div>
+                            <p style="font-size:0.83rem; font-weight:600; margin-bottom:0.2rem;">
+                                <?= $ch['c'] ?>
+                            </p>
+                            <p style="font-size:0.78rem;" class="step-sol">
+                                ✅ <?= $ch['sol'] ?>
+                            </p>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
+            <div>
+                <p style="font-size:0.78rem; font-weight:700; color:#f43f5e; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">
+                    Project Completion
+                </p>
+                <?php
+                $arazkhatProgress = [
+                    ['label'=>'News Portal',    'pct'=>95],
+                    ['label'=>'Radio Player',   'pct'=>85],
+                    ['label'=>'CMS Panel',      'pct'=>90],
+                    ['label'=>'Mobile Friendly','pct'=>88],
+                ];
+                foreach ($arazkhatProgress as $pr): ?>
+                    <div style="margin-bottom:0.75rem;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                            <span style="font-size:0.8rem; font-weight:600;"><?= $pr['label'] ?></span>
+                            <span style="font-size:0.78rem; color:#f43f5e; font-weight:700;"><?= $pr['pct'] ?>%</span>
+                        </div>
+                        <div style="height:7px; border-radius:50px; overflow:hidden;" class="bar-track">
+                            <div style="
+                                height:100%; width:0%;
+                                background:linear-gradient(90deg,#f093fb,#f5576c);
+                                border-radius:50px;
+                                transition:width 1.5s cubic-bezier(0.4,0,0.2,1);
+                                position:relative; overflow:hidden;
+                            " class="skill-bar-fill" data-width="<?= $pr['pct'] ?>">
+                                <div style="
+                                    position:absolute; inset:0;
+                                    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
+                                    animation:shimmer 2s ease infinite;
+                                "></div>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TECH USED ACROSS ALL PROJECTS ===== -->
+    <div class="glass-card reveal" style="margin-bottom:2rem; padding:2.5rem;">
+        <div class="glass-card-top"></div>
+
+        <div style="text-align:center; margin-bottom:2rem;">
+            <div class="section-label" style="justify-content:center;">Technologies</div>
+            <h3 style="font-size:1.4rem; font-weight:800;">
+                Tools & Tech Used in My Projects
+            </h3>
+        </div>
+
+        <div class="tech-all-grid">
+            <?php
+            $allTech = [
+                ['name'=>'PHP',       'icon'=>'fab fa-php',       'color'=>'#8892be','level'=>88],
+                ['name'=>'MySQL',     'icon'=>'fas fa-database',  'color'=>'#f59e0b','level'=>82],
+                ['name'=>'HTML5',     'icon'=>'fab fa-html5',     'color'=>'#e34f26','level'=>95],
+                ['name'=>'CSS3',      'icon'=>'fab fa-css3-alt',  'color'=>'#264de4','level'=>90],
+                ['name'=>'JavaScript','icon'=>'fab fa-js-square', 'color'=>'#eab308','level'=>85],
+                ['name'=>'Bootstrap', 'icon'=>'fab fa-bootstrap', 'color'=>'#7952b3','level'=>80],
+                ['name'=>'jQuery',    'icon'=>'fas fa-code',      'color'=>'#0769ad','level'=>78],
+                ['name'=>'Git',       'icon'=>'fab fa-git-alt',   'color'=>'#f97316','level'=>75],
+                ['name'=>'GitHub',    'icon'=>'fab fa-github',    'color'=>'#6366f1','level'=>80],
+                ['name'=>'VS Code',   'icon'=>'fas fa-terminal',  'color'=>'#06b6d4','level'=>92],
+                ['name'=>'Figma',     'icon'=>'fab fa-figma',     'color'=>'#a855f7','level'=>70],
+                ['name'=>'React',     'icon'=>'fab fa-react',     'color'=>'#61dafb','level'=>75],
+            ];
+            foreach ($allTech as $t): ?>
+                <div style="
+                    text-align:center; padding:1.25rem 0.5rem;
+                    border-radius:16px; cursor:default;
+                    transition:all 0.3s ease;
+                    border:1px solid transparent;
+                " class="tech-item" data-tip="<?= $t['name'] ?>: <?= $t['level'] ?>%">
+                    <i class="<?= $t['icon'] ?>"
+                       style="font-size:2rem; color:<?= $t['color'] ?>; margin-bottom:0.5rem; display:block; transition:transform 0.3s ease;"></i>
+                    <span style="font-size:0.72rem; font-weight:600; display:block; color:#94a3b8;">
+                        <?= $t['name'] ?>
+                    </span>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+
+    <!-- ===== CTA BANNER ===== -->
+    <div class="cta-section reveal">
+        <div style="position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.07);"></div>
+        <div style="position:absolute;bottom:-40px;left:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>
+
+        <div style="position:relative; z-index:1;">
+            <p style="font-size:0.8rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:0.75rem;">
+                Like What You See?
+            </p>
+            <h3 style="font-size:clamp(1.2rem,4vw,2rem); font-weight:800; color:white; margin-bottom:1rem; line-height:1.2;">
+                Want Me to Build Your Project? 🚀
+            </h3>
+            <p style="font-size:clamp(0.82rem,2vw,0.92rem); color:rgba(255,255,255,0.8); max-width:460px; margin:0 auto 2rem; line-height:1.7;">
+                I'm currently available for freelance projects.
+                Let's discuss your idea and bring it to life!
+            </p>
+            <div class="cta-btns">
+                <a href="contact.php" style="
+                    display:inline-flex; align-items:center; gap:0.6rem;
+                    padding:0.85rem 2rem;
+                    background:white; color:#6366f1;
+                    border-radius:50px; font-weight:700;
+                    font-size:0.9rem; text-decoration:none;
+                    transition:all 0.3s ease; font-family:'Poppins',sans-serif;
+                "
+                onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.2)'"
+                onmouseout="this.style.transform=''; this.style.boxShadow=''">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Start a Project</span>
+                </a>
+                <a href="about.php" style="
+                    display:inline-flex; align-items:center; gap:0.6rem;
+                    padding:0.85rem 2rem;
+                    background:rgba(255,255,255,0.15); color:white;
+                    border-radius:50px; font-weight:600;
+                    font-size:0.9rem; text-decoration:none;
+                    border:2px solid rgba(255,255,255,0.3);
+                    transition:all 0.3s ease; font-family:'Poppins',sans-serif;
+                "
+                onmouseover="this.style.background='rgba(255,255,255,0.25)'; this.style.transform='translateY(-3px)'"
+                onmouseout="this.style.background='rgba(255,255,255,0.15)'; this.style.transform=''">
+                    <i class="fas fa-user"></i>
+                    <span>About Me</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</main>
     <!-- ===== PROJECT DETAILS LIGHTBOX ===== -->
     <div class="lightbox" id="lightbox">
         <div class="lightbox-backdrop" onclick="closeLightbox()"></div>

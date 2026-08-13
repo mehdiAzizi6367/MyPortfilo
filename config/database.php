@@ -12,6 +12,13 @@ define('DB_PASS',    '');
 define('DB_PORT',    '3306');
 define('DB_CHARSET', 'utf8mb4');
 
+// define('DB_HOST',    'sql106.infinityfree.com');
+// define('DB_NAME',    'if0_42637336_portfolio_db');
+// define('DB_USER',    'if0_42637336');
+// define('DB_PASS',    'mVcpIzobDkd');
+// define('DB_PORT',    '3306');
+// define('DB_CHARSET', 'utf8mb4');
+
 class Database {
 
     private static ?Database $instance = null;

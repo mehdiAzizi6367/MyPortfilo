@@ -61,7 +61,7 @@
             background: linear-gradient(90deg, #6366f1, #8b5cf6);
             border-radius: 2px;
         }
-
+      
         /* ===== HERO BANNER ===== */
         .about-hero {
             min-height: 45vh;
@@ -359,6 +359,417 @@
             border: 1px solid rgba(99,102,241,0.15);
         }
 
+    /* ================================================
+       BASE / RESET
+    ================================================ */
+
+    main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+    }
+
+    /* ================================================
+       ROW 1: PROFILE + BIO GRID
+    ================================================ */
+    .row-1 {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        align-items: start;
+    }
+
+    .left-col {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .right-col {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    /* ================================================
+       ROW 2: EDUCATION + SKILLS
+    ================================================ */
+    .row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    /* ================================================
+       ROW 3: CERTIFICATIONS + INTERESTS
+    ================================================ */
+    .row-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .interests-col {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    /* ================================================
+       TOOLS GRID
+    ================================================ */
+    .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.75rem;
+    }
+
+    /* ================================================
+       BIO HIGHLIGHTS GRID
+    ================================================ */
+    .highlights-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    /* ================================================
+       MINI STATS
+    ================================================ */
+    .mini-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+        padding: 1rem 0;
+        border-top: 1px solid;
+        border-bottom: 1px solid;
+        margin-bottom: 1.25rem;
+    }
+
+    /* ================================================
+       CTA BANNER
+    ================================================ */
+    .cta-banner {
+        border-radius: 28px;
+        padding: 3rem 2.5rem;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .cta-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.85rem 2rem;
+        background: white;
+        color: #6366f1;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .cta-btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .cta-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.85rem 2rem;
+        background: rgba(255,255,255,0.15);
+        color: white;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        border: 2px solid rgba(255,255,255,0.3);
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .cta-btn-secondary:hover {
+        background: rgba(255,255,255,0.25);
+        transform: translateY(-3px);
+    }
+
+    /* ================================================
+       PROFILE CARD - Download btn full width
+    ================================================ */
+    .cv-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* ================================================
+       TIMELINE TAGS WRAP
+    ================================================ */
+    .timeline-tags {
+        flex-wrap: wrap;
+    }
+
+    /* ================================================
+       💻 LARGE TABLET (max 1024px)
+    ================================================ */
+    @media (max-width: 1024px) {
+
+        .row-1 {
+            grid-template-columns: 260px 1fr;
+            gap: 1.5rem;
+        }
+
+        .tools-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .row-2,
+        .row-3 {
+            gap: 1.5rem;
+        }
+    }
+
+    /* ================================================
+       📱 TABLET (max 900px)
+    ================================================ */
+    @media (max-width: 900px) {
+
+        /* Row 1: stack left col on top */
+        .row-1 {
+            grid-template-columns: 1fr;
+        }
+
+        /* Make left col horizontal on tablet */
+        .left-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .right-col {
+            gap: 1.5rem;
+        }
+
+        /* Row 2 & 3: stay 2 col but smaller gap */
+        .row-2,
+        .row-3 {
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .tools-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 2.5rem 1.5rem;
+        }
+
+        .cta-banner h3 {
+            font-size: 1.6rem !important;
+        }
+    }
+
+    /* ================================================
+       📱 MOBILE (max 768px)
+    ================================================ */
+    @media (max-width: 768px) {
+
+        main {
+            padding: 2.5rem 1rem;
+        }
+
+        /* Row 1 */
+        .row-1 {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Left col: single column again on mobile */
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Row 2: stack */
+        .row-2 {
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        /* Row 3: stack */
+        .row-3 {
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .interests-col {
+            gap: 1.25rem;
+        }
+
+        /* Tools: 4 col still fine on mobile */
+        .tools-grid {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        /* Highlights: 1 col */
+        .highlights-grid {
+            grid-template-columns: 1fr;
+        }
+
+        /* Mini stats stay 3 col */
+        .mini-stats-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 2rem 1.25rem;
+            border-radius: 20px;
+        }
+
+        .cta-banner h3 {
+            font-size: 1.4rem !important;
+        }
+
+        .cta-banner p:last-of-type {
+            font-size: 0.85rem !important;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cta-btn-primary,
+        .cta-btn-secondary {
+            width: 100%;
+            max-width: 280px;
+            justify-content: center;
+        }
+
+        /* Bio heading */
+        .bio-heading {
+            font-size: 1.4rem !important;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            padding-left: 1.5rem !important;
+        }
+    }
+
+    /* ================================================
+       📱 SMALL MOBILE (max 480px)
+    ================================================ */
+    @media (max-width: 480px) {
+
+        main {
+            padding: 2rem 0.75rem;
+        }
+
+        /* Tools: 4 col shrink */
+        .tools-grid {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.4rem;
+        }
+
+        .tool-item {
+            padding: 0.6rem 0.25rem !important;
+        }
+
+        .tool-item i {
+            font-size: 1.2rem !important;
+        }
+
+        .tool-item span {
+            font-size: 0.62rem !important;
+        }
+
+        /* Profile card */
+        .profile-card .profile-avatar {
+            width: 80px !important;
+            height: 80px !important;
+        }
+
+        /* Mini stats */
+        .mini-stat-num {
+            font-size: 1.1rem !important;
+        }
+
+        /* Bio heading */
+        .bio-heading {
+            font-size: 1.2rem !important;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 1.75rem 1rem;
+            border-radius: 16px;
+        }
+
+        .cta-banner h3 {
+            font-size: 1.2rem !important;
+        }
+
+        /* Timeline tags */
+        .timeline-tag {
+            font-size: 0.62rem !important;
+            padding: 0.15rem 0.45rem !important;
+        }
+
+        /* Cert card */
+        .cert-card {
+            gap: 0.6rem !important;
+            padding: 0.75rem !important;
+        }
+
+        /* Interest chips */
+        .interest-chip {
+            font-size: 0.75rem !important;
+            padding: 0.3rem 0.65rem !important;
+        }
+    }
+
+    /* ================================================
+       📱 EXTRA SMALL (max 360px)
+    ================================================ */
+    @media (max-width: 360px) {
+        .tools-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .mini-stats-grid {
+            gap: 0.25rem;
+        }
+
+        .cta-btn-primary,
+        .cta-btn-secondary {
+            font-size: 0.8rem !important;
+            padding: 0.75rem 1.25rem !important;
+        }
+    }
+
         /* ===== SKILL BARS ===== */
         .skill-bar-track {
             height: 8px;
@@ -635,82 +1046,73 @@
     </section>
 
     <!-- ===================== MAIN CONTENT ===================== -->
-    <main style="max-width: 1200px; margin: 0 auto; padding: 4rem 1.5rem;">
 
+    <main>
         <!-- ===== ROW 1: PROFILE CARD + BIO + MINI STATS ===== -->
-        <div style="display: grid; grid-template-columns: 300px 1fr; gap: 2rem; margin-bottom: 2rem; align-items: start;">
-
+        <div class="row-1">
             <!-- LEFT: Profile Card -->
-            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="left-col">
 
-                <!-- Profile Card -->
+             <!-- Profile Card -->
                 <div class="profile-card reveal-left">
-                    <!-- Banner -->
                     <div class="profile-card-banner">
-                        <!-- Decorative circles -->
-                        <div style="position:absolute; top:-30px; right:-30px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,0.1);"></div>
-                        <div style="position:absolute; bottom:-20px; left:-20px; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.08);"></div>
+                        <div style="position:absolute; top:-30px; right:-30px; width:120px;
+                                    height:120px; border-radius:50%;
+                                    background:rgba(255,255,255,0.1);"></div>
+                        <div style="position:absolute; bottom:-20px; left:-20px; width:80px;
+                                    height:80px; border-radius:50%;
+                                    background:rgba(255,255,255,0.08);"></div>
 
-                        <!-- Avatar -->
                         <div class="profile-avatar-wrap">
                             <div style="position: relative; display: inline-block;">
-                                <img src="assets/images/ahmad.png"
-                                     class="profile-avatar"
-                                     alt="Sami ullh Azizi"
-                                     onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%236366f1%22 width=%22100%22 height=%22100%22 rx=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Poppins%22 font-size=%2240%22 font-weight=%22700%22>A</text></svg>'">
+                                <img src="assets/images/samiullahAzizi.png"
+                                    class="profile-avatar"
+                                    alt="Sami ullh Azizi"
+                                    onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%236366f1%22 width=%22100%22 height=%22100%22 rx=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Poppins%22 font-size=%2240%22 font-weight=%22700%22>A</text></svg>'">
                                 <div class="online-badge"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Profile Info -->
                     <div style="padding: 4rem 1.5rem 1.5rem; text-align: center;">
                         <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem;">
                             Sami ullh Azizi
                         </h3>
-                        <p style="font-size: 0.82rem; color: #6366f1; font-weight: 500; margin-bottom: 1rem;">
+                        <p style="font-size: 0.82rem; color: #6366f1; font-weight: 500;
+                                margin-bottom: 1rem;">
                             Software Engineer & Web Developer
                         </p>
 
-                        <!-- Edu badge -->
-                        <div style="margin-bottom: 1.25rem; display: flex; justify-content: center;">
+                        <div style="margin-bottom: 1.25rem; display: flex;
+                                    justify-content: center;">
                             <div class="edu-badge">
                                 <i class="fas fa-graduation-cap"></i>
                                 BSc Software Engineering
                             </div>
                         </div>
 
-                        <!-- Mini stats row -->
-                        <div style="
-                            display: grid;
-                            grid-template-columns: repeat(3, 1fr);
-                            gap: 0.5rem;
-                            padding: 1rem 0;
-                            border-top: 1px solid;
-                            border-bottom: 1px solid;
-                            margin-bottom: 1.25rem;
-                        " id="profileStatsDivider">
+                        <!-- Mini stats -->
+                        <div class="mini-stats-grid" id="profileStatsDivider">
                             <?php
                             $miniStats = [
-                                ['val' => '3+', 'label' => 'Years'],
-                                ['val' => '4+', 'label' => 'Projects'],
+                                ['val' => '3+',  'label' => 'Years'],
+                                ['val' => '10+', 'label' => 'Projects'],
                                 ['val' => '30+', 'label' => 'Clients'],
                             ];
                             foreach ($miniStats as $ms): ?>
                                 <div class="mini-stat">
                                     <div class="mini-stat-num"><?= $ms['val'] ?></div>
-                                    <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 0.2rem; font-weight: 500;">
+                                    <div style="font-size: 0.7rem; color: #94a3b8;
+                                                margin-top: 0.2rem; font-weight: 500;">
                                         <?= $ms['label'] ?>
                                     </div>
                                 </div>
                             <?php endforeach; ?>
                         </div>
 
-                        <!-- Download CV -->
                         <a href="assets/cv/SAMI CV.pdf"
-                           download
-                           class="btn-primary"
-                           style="width: 100%; justify-content: center;">
+                        download
+                        class="btn-primary cv-btn">
                             <i class="fas fa-download"></i>
                             <span>Download CV</span>
                         </a>
@@ -720,23 +1122,23 @@
                 <!-- Personal Info Card -->
                 <div class="glass-card reveal-left" style="transition-delay: 0.15s;">
                     <div class="glass-card-top"></div>
-                    <h4 style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <h4 style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;
+                                display: flex; align-items: center; gap: 0.5rem;">
                         <i class="fas fa-id-card" style="color: #6366f1;"></i>
                         Personal Info
                     </h4>
                     <p style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 1.25rem;">
                         Quick facts about me
                     </p>
-
                     <?php
                     $infos = [
-                        ['icon' => 'fas fa-map-marker-alt', 'label' => 'Location',  'value' => 'Nangarhar, Afghanistan'],
-                        ['icon' => 'fas fa-envelope',        'label' => 'Email',     'value' => 'samiaziziazizi6367@email.com'],
-                        ['icon' => 'fas fa-envelope',        'label' => 'Email',     'value' => 'ahmadaziziazizi6367@email.com'],
-                        ['icon' => 'fas fa-phone',           'label' => 'Phone',     'value' => '+93 770 213 67'],
-                        ['icon' => 'fas fa-phone',           'label' => 'Phone',     'value' => '+93 73 177 77 395'],
-                        ['icon' => 'fas fa-language',        'label' => 'Languages', 'value' => 'Pashto, Dari, English'],
-                        ['icon' => 'fas fa-heart',           'label' => 'Status',    'value' => 'Available for work'],
+                        ['icon' => 'fas fa-map-marker-alt','label' => 'Location', 'value' => 'Nangarhar, Afghanistan'],
+                        ['icon' => 'fas fa-envelope',       'label' => 'Email',    'value' => 'samiaziziazizi6367@email.com'],
+                        ['icon' => 'fas fa-envelope',       'label' => 'Email',    'value' => 'ahmadaziziazizi6367@email.com'],
+                        ['icon' => 'fas fa-phone',          'label' => 'Phone',    'value' => '+93 770 213 67'],
+                        ['icon' => 'fas fa-phone',          'label' => 'Phone',    'value' => '+93 73 177 77 395'],
+                        ['icon' => 'fas fa-language',       'label' => 'Languages','value' => 'Pashto, Dari, English'],
+                        ['icon' => 'fas fa-heart',          'label' => 'Status',   'value' => 'Available for work'],
                     ];
                     foreach ($infos as $info): ?>
                         <div class="info-item">
@@ -744,10 +1146,12 @@
                                 <i class="<?= $info['icon'] ?>"></i>
                             </div>
                             <div>
-                                <p style="font-size: 0.7rem; color: #94a3b8; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;">
+                                <p style="font-size: 0.7rem; color: #94a3b8; font-weight: 500;
+                                        text-transform: uppercase; letter-spacing: 0.05em;">
                                     <?= $info['label'] ?>
                                 </p>
-                                <p style="font-size: 0.85rem; font-weight: 600; margin-top: 0.1rem;" id="infoVal-<?= $info['label'] ?>">
+                                <p style="font-size: 0.85rem; font-weight: 600; margin-top: 0.1rem;"
+                                id="infoVal-<?= $info['label'] ?>">
                                     <?= $info['value'] ?>
                                 </p>
                             </div>
@@ -757,50 +1161,47 @@
             </div>
 
             <!-- RIGHT: Bio + Experience Timeline + Education -->
-            <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <div class="right-col">
 
                 <!-- Bio Card -->
                 <div class="glass-card reveal-right">
                     <div class="glass-card-top"></div>
-
                     <div class="section-label">Who I Am</div>
 
-                    <h2 style="font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin-bottom: 1.25rem;">
+                    <h2 class="bio-heading"
+                        style="font-size: 1.75rem; font-weight: 800; line-height: 1.25;
+                            margin-bottom: 1.25rem;">
                         Passionate Developer &
                         <span class="gradient-text">Creative Thinker</span>
                     </h2>
 
                     <?php
                     $bios = [
-                        "Hi! I'm <strong>Sami ullh Azizi</strong>, a dedicated Software Engineer and Web Developer 
-                         with over <strong>3 years of hands-on experience</strong> crafting modern, 
-                         high-performance web applications. I graduated from 
-                         <strong>Nangarhar University</strong>, Faculty of Computer Science, 
-                         with a degree in <strong>Software Engineering</strong>.",
+                        "Hi! I'm <strong>Sami ullh Azizi</strong>, a dedicated Software Engineer and Web Developer
+                        with over <strong>3 years of hands-on experience</strong> crafting modern,
+                        high-performance web applications. I graduated from
+                        <strong>Nangarhar University</strong>, Faculty of Computer Science,
+                        with a degree in <strong>Software Engineering</strong>.",
 
-                        "Throughout my career, I've worked on diverse projects — from responsive 
-                         front-end interfaces to robust back-end systems. I specialize in 
-                         <strong>PHP, JavaScript, React.js, and MySQL</strong>, always focusing 
-                         on clean code, performance, and outstanding user experience.",
+                        "Throughout my career, I've worked on diverse projects — from responsive
+                        front-end interfaces to robust back-end systems. I specialize in
+                        <strong>PHP, JavaScript, React.js, and MySQL</strong>, always focusing
+                        on clean code, performance, and outstanding user experience.",
 
-                        "I'm deeply passionate about transforming complex problems into elegant 
-                         digital solutions. Whether it's a startup MVP or an enterprise-level 
-                         platform, I bring the same dedication and attention to detail to every 
-                         single project.",
+                        "I'm deeply passionate about transforming complex problems into elegant
+                        digital solutions. Whether it's a startup MVP or an enterprise-level
+                        platform, I bring the same dedication and attention to detail to every
+                        single project.",
                     ];
                     foreach ($bios as $bio): ?>
-                        <p style="font-size: 0.9rem; line-height: 1.85; margin-bottom: 1rem; color: #64748b;" class="bio-para">
+                        <p style="font-size: 0.9rem; line-height: 1.85; margin-bottom: 1rem;
+                                color: #64748b;" class="bio-para">
                             <?= $bio ?>
                         </p>
                     <?php endforeach; ?>
 
                     <!-- Quick highlights -->
-                    <div style="
-                        display: grid;
-                        grid-template-columns: repeat(2, 1fr);
-                        gap: 0.75rem;
-                        margin-top: 1.5rem;
-                    ">
+                    <div class="highlights-grid">
                         <?php
                         $highlights = [
                             ['icon' => 'fas fa-check-circle', 'text' => 'Clean & Maintainable Code'],
@@ -811,9 +1212,11 @@
                             ['icon' => 'fas fa-check-circle', 'text' => 'On-Time Delivery'],
                         ];
                         foreach ($highlights as $h): ?>
-                            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.83rem; font-weight: 500;"
-                                 class="highlight-item">
-                                <i class="<?= $h['icon'] ?>" style="color: #22c55e; font-size: 0.85rem;"></i>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;
+                                        font-size: 0.83rem; font-weight: 500;"
+                                class="highlight-item">
+                                <i class="<?= $h['icon'] ?>"
+                                style="color: #22c55e; font-size: 0.85rem; flex-shrink: 0;"></i>
                                 <?= $h['text'] ?>
                             </div>
                         <?php endforeach; ?>
@@ -832,12 +1235,12 @@
                         <?php
                         $experiences = [
                             [
-                                'period'  => '2022 – Present',
+                                'period'  => '2020 – Present',
                                 'title'   => 'Senior Web Developer',
                                 'company' => 'Freelance / Remote',
                                 'type'    => 'Full-Time',
                                 'desc'    => 'Building full-stack web applications for clients across various industries. Delivering responsive, SEO-optimized, and high-performance solutions using modern technologies.',
-                                'tags'    => ['PHP', 'React.js', 'MySQL', 'Tailwind CSS', 'REST API'],
+                                'tags'    => ['PHP','Laravel','MySQL','Tailwind CSS','REST API'],
                                 'icon'    => 'fas fa-laptop-code',
                                 'current' => true,
                             ],
@@ -847,7 +1250,7 @@
                                 'company' => 'Local Tech Agency',
                                 'type'    => 'Part-Time',
                                 'desc'    => 'Developed and maintained client websites, collaborated with design teams to implement pixel-perfect UI components, and integrated third-party APIs.',
-                                'tags'    => ['HTML', 'CSS', 'JavaScript', 'PHP', 'Bootstrap'],
+                                'tags'    => ['HTML','CSS','JavaScript','PHP','Bootstrap'],
                                 'icon'    => 'fas fa-code',
                                 'current' => false,
                             ],
@@ -857,14 +1260,15 @@
                                 'company' => 'Startup Project',
                                 'type'    => 'Internship',
                                 'desc'    => 'Assisted senior developers in building web interfaces, learned industry best practices, and contributed to real-world projects during final university year.',
-                                'tags'    => ['HTML', 'CSS', 'jQuery', 'PHP Basics'],
+                                'tags'    => ['HTML','CSS','jQuery','PHP Basics'],
                                 'icon'    => 'fas fa-seedling',
                                 'current' => false,
                             ],
                         ];
 
                         foreach ($experiences as $i => $exp): ?>
-                            <div class="timeline-item" style="transition-delay: <?= $i * 0.15 ?>s;">
+                            <div class="timeline-item"
+                                style="transition-delay: <?= $i * 0.15 ?>s;">
                                 <div class="timeline-dot">
                                     <i class="<?= $exp['icon'] ?>" style="font-size: 0.6rem;"></i>
                                 </div>
@@ -873,34 +1277,32 @@
                                     <i class="fas fa-calendar-alt" style="font-size: 0.65rem;"></i>
                                     <?= $exp['period'] ?>
                                     <?php if ($exp['current']): ?>
-                                        <span style="
-                                            background: #22c55e;
-                                            color: white;
-                                            font-size: 0.6rem;
-                                            padding: 0.1rem 0.5rem;
-                                            border-radius: 50px;
-                                            margin-left: 0.25rem;
-                                        ">● Current</span>
+                                        <span style="background: #22c55e; color: white;
+                                                    font-size: 0.6rem; padding: 0.1rem 0.5rem;
+                                                    border-radius: 50px; margin-left: 0.25rem;">
+                                            ● Current
+                                        </span>
                                     <?php endif; ?>
                                 </div>
 
-                                <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                                <div style="display: flex; align-items: flex-start;
+                                            justify-content: space-between;
+                                            flex-wrap: wrap; gap: 0.5rem;">
                                     <div>
                                         <div class="timeline-title"><?= $exp['title'] ?></div>
                                         <div class="timeline-company">
-                                            <i class="fas fa-building" style="font-size: 0.75rem;"></i>
+                                            <i class="fas fa-building"
+                                            style="font-size: 0.75rem;"></i>
                                             <?= $exp['company'] ?>
                                         </div>
                                     </div>
-                                    <span style="
-                                        font-size: 0.68rem;
-                                        font-weight: 600;
-                                        padding: 0.2rem 0.65rem;
-                                        border-radius: 50px;
-                                        background: rgba(99,102,241,0.1);
-                                        color: #6366f1;
-                                        height: fit-content;
-                                    "><?= $exp['type'] ?></span>
+                                    <span style="font-size: 0.68rem; font-weight: 600;
+                                                padding: 0.2rem 0.65rem; border-radius: 50px;
+                                                background: rgba(99,102,241,0.1);
+                                                color: #6366f1; height: fit-content;
+                                                white-space: nowrap;">
+                                        <?= $exp['type'] ?>
+                                    </span>
                                 </div>
 
                                 <p class="timeline-desc"><?= $exp['desc'] ?></p>
@@ -918,7 +1320,7 @@
         </div>
 
         <!-- ===== ROW 2: EDUCATION + SKILLS ===== -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+        <div class="row-2">
 
             <!-- Education -->
             <div class="glass-card reveal-left">
@@ -932,31 +1334,32 @@
                     <?php
                     $educations = [
                         [
-                            'period'   => '2018 – 2022',
-                            'degree'   => 'Bachelor of Science',
-                            'major'    => 'Software Engineering',
-                            'school'   => 'Nangarhar University',
-                            'faculty'  => 'Faculty of Computer Science',
-                            'grade'    => 'Grade: Distinction',
-                            'icon'     => 'fas fa-university',
-                            'desc'     => 'Studied core computer science fundamentals including algorithms, data structures, software architecture, database systems, and web development. Graduated with honors.',
-                            'current'  => false,
+                            'period'  => '2022 – 2026',
+                            'degree'  => 'Bachelor of Science',
+                            'major'   => 'Software Engineering',
+                            'school'  => 'Nangarhar University',
+                            'faculty' => 'Faculty of Computer Science',
+                            'grade'   => 'Grade: Distinction',
+                            'icon'    => 'fas fa-university',
+                            'desc'    => 'Studied core computer science fundamentals including algorithms, data structures, software architecture, database systems, and web development. Graduated with honors.',
+                            'current' => false,
                         ],
                         [
-                            'period'   => '2019 – 2022',
-                            'degree'   => 'High School Diploma',
-                            'major'    => 'Mathematics & Sciences',
-                            'school'   => 'Charg-e-Safa High School (Graduated 2021)',
-                            'faculty'  => '',
-                            'grade'    => 'Top of Class',
-                            'icon'     => 'fas fa-school',
-                            'desc'     => 'Focused on mathematics, physics, and computer science fundamentals, which laid the groundwork for my engineering career.',
-                            'current'  => false,
+                            'period'  => '2008 – 2020',
+                            'degree'  => 'High School Diploma',
+                            'major'   => 'Mathematics & Sciences',
+                            'school'  => 'Charg-e-Safa High School (Graduated 2020)',
+                            'faculty' => '',
+                            'grade'   => 'Top of Class',
+                            'icon'    => 'fas fa-school',
+                            'desc'    => 'Focused on mathematics, physics, and computer science fundamentals, which laid the groundwork for my engineering career.',
+                            'current' => false,
                         ],
                     ];
 
                     foreach ($educations as $i => $edu): ?>
-                        <div class="timeline-item" style="transition-delay: <?= $i * 0.15 ?>s;">
+                        <div class="timeline-item"
+                            style="transition-delay: <?= $i * 0.15 ?>s;">
                             <div class="timeline-dot">
                                 <i class="<?= $edu['icon'] ?>" style="font-size: 0.6rem;"></i>
                             </div>
@@ -966,31 +1369,22 @@
                                 <?= $edu['period'] ?>
                             </div>
 
-                            <!-- Degree header -->
-                            <div style="
-                                display: flex;
-                                align-items: center;
-                                gap: 0.75rem;
-                                margin-bottom: 0.6rem;
-                            ">
-                                <div style="
-                                    width: 44px; height: 44px;
-                                    border-radius: 12px;
-                                    background: linear-gradient(135deg, #6366f1, #8b5cf6);
-                                    display: flex;
-                                    align-items: center;
-                                    justify-content: center;
-                                    color: white;
-                                    font-size: 1rem;
-                                    flex-shrink: 0;
-                                ">
+                            <div style="display: flex; align-items: center;
+                                        gap: 0.75rem; margin-bottom: 0.6rem;
+                                        flex-wrap: wrap;">
+                                <div style="width: 44px; height: 44px; border-radius: 12px;
+                                            background: linear-gradient(135deg,#6366f1,#8b5cf6);
+                                            display: flex; align-items: center;
+                                            justify-content: center; color: white;
+                                            font-size: 1rem; flex-shrink: 0;">
                                     <i class="<?= $edu['icon'] ?>"></i>
                                 </div>
                                 <div>
                                     <div class="timeline-title" style="margin-bottom: 0;">
                                         <?= $edu['degree'] ?>
                                     </div>
-                                    <div style="font-size: 0.8rem; color: #6366f1; font-weight: 600;">
+                                    <div style="font-size: 0.8rem; color: #6366f1;
+                                                font-weight: 600;">
                                         <?= $edu['major'] ?>
                                     </div>
                                 </div>
@@ -1007,18 +1401,13 @@
                             <p class="timeline-desc"><?= $edu['desc'] ?></p>
 
                             <div style="margin-top: 0.6rem;">
-                                <span style="
-                                    display: inline-flex;
-                                    align-items: center;
-                                    gap: 0.35rem;
-                                    font-size: 0.72rem;
-                                    font-weight: 600;
-                                    color: #f59e0b;
-                                    background: rgba(245,158,11,0.1);
-                                    border: 1px solid rgba(245,158,11,0.2);
-                                    padding: 0.2rem 0.65rem;
-                                    border-radius: 50px;
-                                ">
+                                <span style="display: inline-flex; align-items: center;
+                                            gap: 0.35rem; font-size: 0.72rem;
+                                            font-weight: 600; color: #f59e0b;
+                                            background: rgba(245,158,11,0.1);
+                                            border: 1px solid rgba(245,158,11,0.2);
+                                            padding: 0.2rem 0.65rem;
+                                            border-radius: 50px;">
                                     <i class="fas fa-medal"></i>
                                     <?= $edu['grade'] ?>
                                 </span>
@@ -1039,46 +1428,49 @@
                 <?php
                 $skillGroups = [
                     [
-                        'group' => 'Frontend Development',
-                        'icon'  => '🎨',
+                        'group'  => 'Frontend Development',
+                        'icon'   => '🎨',
                         'skills' => [
-                            ['name' => 'HTML5 & CSS3',    'level' => 95, 'color' => 'linear-gradient(90deg,#f97316,#ea580c)'],
-                            ['name' => 'JavaScript (ES6+)','level' => 85, 'color' => 'linear-gradient(90deg,#eab308,#ca8a04)'],
-                            ['name' => 'Tailwind CSS',     'level' => 90, 'color' => 'linear-gradient(90deg,#14b8a6,#0d9488)'],
+                            ['name' => 'HTML5 & CSS3',     'level' => 95, 'color' => 'linear-gradient(90deg,#f97316,#ea580c)'],
+                            ['name' => 'JavaScript (ES6+)', 'level' => 85, 'color' => 'linear-gradient(90deg,#eab308,#ca8a04)'],
+                            ['name' => 'Tailwind CSS',      'level' => 90, 'color' => 'linear-gradient(90deg,#14b8a6,#0d9488)'],
                         ]
                     ],
                     [
-                        'group' => 'Backend & Database',
-                        'icon'  => '⚙️',
+                        'group'  => 'Backend & Database',
+                        'icon'   => '⚙️',
                         'skills' => [
-                            ['name' => 'PHP',              'level' => 88, 'color' => 'linear-gradient(90deg,#6366f1,#8b5cf6)'],
-                            ['name' => 'MySQL',            'level' => 82, 'color' => 'linear-gradient(90deg,#f59e0b,#d97706)'],
-                            ['name' => 'REST API',         'level' => 80, 'color' => 'linear-gradient(90deg,#10b981,#059669)'],
-                            ['name' => 'Laravel',          'level' => 70, 'color' => 'linear-gradient(90deg,#ef4444,#dc2626)'],
+                            ['name' => 'PHP',      'level' => 88, 'color' => 'linear-gradient(90deg,#6366f1,#8b5cf6)'],
+                            ['name' => 'MySQL',    'level' => 82, 'color' => 'linear-gradient(90deg,#f59e0b,#d97706)'],
+                            ['name' => 'REST API', 'level' => 80, 'color' => 'linear-gradient(90deg,#10b981,#059669)'],
+                            ['name' => 'Laravel',  'level' => 70, 'color' => 'linear-gradient(90deg,#ef4444,#dc2626)'],
                         ]
                     ],
                 ];
 
                 foreach ($skillGroups as $group): ?>
                     <div style="margin-bottom: 1.5rem;">
-                        <h4 style="font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <h4 style="font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem;
+                                    display: flex; align-items: center; gap: 0.5rem;">
                             <?= $group['icon'] ?> <?= $group['group'] ?>
                         </h4>
 
                         <?php foreach ($group['skills'] as $j => $skill): ?>
                             <div style="margin-bottom: <?= $j < count($group['skills'])-1 ? '1rem' : '0' ?>;">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                                <div style="display: flex; justify-content: space-between;
+                                            align-items: center; margin-bottom: 0.4rem;">
                                     <span style="font-size: 0.82rem; font-weight: 600;">
                                         <?= $skill['name'] ?>
                                     </span>
-                                    <span style="font-size: 0.78rem; font-weight: 700; color: #6366f1;">
+                                    <span style="font-size: 0.78rem; font-weight: 700;
+                                                color: #6366f1;">
                                         <?= $skill['level'] ?>%
                                     </span>
                                 </div>
                                 <div class="skill-bar-track">
                                     <div class="skill-bar-fill"
-                                         data-width="<?= $skill['level'] ?>"
-                                         style="background: <?= $skill['color'] ?>;"></div>
+                                        data-width="<?= $skill['level'] ?>"
+                                        style="background: <?= $skill['color'] ?>;"></div>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -1088,7 +1480,7 @@
         </div>
 
         <!-- ===== ROW 3: CERTIFICATIONS + INTERESTS ===== -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+        <div class="row-3">
 
             <!-- Certifications -->
             <div class="glass-card reveal-left">
@@ -1101,32 +1493,30 @@
                 <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                     <?php
                     $certs = [
-                        ['title' => 'Full-Stack Web Development',  'org' => 'Udemy',       'year' => '2023', 'icon' => 'fab fa-react',    'color' => '#06b6d4'],
-                        ['title' => 'PHP & MySQL Masterclass',     'org' => 'Coursera',    'year' => '2022', 'icon' => 'fab fa-php',      'color' => '#8892be'],
-                        ['title' => 'JavaScript Algorithms',       'org' => 'freeCodeCamp','year' => '2022', 'icon' => 'fab fa-js',       'color' => '#eab308'],
-                        ['title' => 'Responsive Web Design',       'org' => 'freeCodeCamp','year' => '2021', 'icon' => 'fas fa-mobile',   'color' => '#10b981'],
-                        ['title' => 'Git & GitHub Essentials',     'org' => 'YouTube',     'year' => '2021', 'icon' => 'fab fa-github',   'color' => '#6366f1'],
+                        ['title' => 'Full-Stack Web Development', 'org' => 'Aimal yar Sajid',    'year' => '2023', 'icon' => 'fab fa-react',  'color' => '#06b6d4'],
+                        ['title' => 'PHP & MySQL Masterclass',    'org' => 'Udemy & Aimal yar', 'year' => '2023', 'icon' => 'fab fa-php',    'color' => '#8892be'],
+                        ['title' => 'JavaScript Algorithms',      'org' => 'freeCodeCamp',      'year' => '2022', 'icon' => 'fab fa-js',     'color' => '#eab308'],
+                        ['title' => 'Responsive Web Design',      'org' => 'freeCodeCamp',      'year' => '2022', 'icon' => 'fas fa-mobile', 'color' => '#10b981'],
+                        ['title' => 'Git & GitHub Essentials',    'org' => 'YouTube',           'year' => '2022', 'icon' => 'fab fa-github', 'color' => '#6366f1'],
                     ];
 
                     foreach ($certs as $cert): ?>
                         <div class="cert-card" id="certCard">
-                            <div style="
-                                width: 42px; height: 42px;
-                                border-radius: 12px;
-                                background: linear-gradient(135deg,
-                                    rgba(99,102,241,0.1),
-                                    rgba(139,92,246,0.1));
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                color: <?= $cert['color'] ?>;
-                                font-size: 1.1rem;
-                                flex-shrink: 0;
-                            ">
+                            <div style="width: 42px; height: 42px; border-radius: 12px;
+                                        background: linear-gradient(135deg,
+                                            rgba(99,102,241,0.1),
+                                            rgba(139,92,246,0.1));
+                                        display: flex; align-items: center;
+                                        justify-content: center;
+                                        color: <?= $cert['color'] ?>;
+                                        font-size: 1.1rem; flex-shrink: 0;">
                                 <i class="<?= $cert['icon'] ?>"></i>
                             </div>
-                            <div style="flex: 1;">
-                                <p style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem;">
+                            <div style="flex: 1; min-width: 0;">
+                                <p style="font-size: 0.85rem; font-weight: 600;
+                                        margin-bottom: 0.2rem;
+                                        white-space: nowrap; overflow: hidden;
+                                        text-overflow: ellipsis;">
                                     <?= $cert['title'] ?>
                                 </p>
                                 <p style="font-size: 0.75rem; color: #94a3b8;">
@@ -1134,14 +1524,15 @@
                                 </p>
                             </div>
                             <i class="fas fa-external-link-alt"
-                               style="color: #94a3b8; font-size: 0.75rem; flex-shrink: 0;"></i>
+                            style="color: #94a3b8; font-size: 0.75rem;
+                                    flex-shrink: 0;"></i>
                         </div>
                     <?php endforeach; ?>
                 </div>
             </div>
 
             <!-- Interests & Tools -->
-            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="interests-col">
 
                 <!-- Interests -->
                 <div class="glass-card reveal-right">
@@ -1171,41 +1562,39 @@
                     </div>
                 </div>
 
-                <!-- Tools & Technologies -->
+                <!-- Tools -->
                 <div class="glass-card reveal-right" style="transition-delay: 0.1s;">
                     <div class="glass-card-top"></div>
                     <div class="section-label">Tools</div>
                     <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem;">
                         Tools I Use Daily
                     </h3>
-                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;">
+                    <div class="tools-grid">
                         <?php
                         $tools = [
-                            ['icon' => 'fab fa-git-alt',    'name' => 'Git',       'color' => '#f97316'],
-                            ['icon' => 'fab fa-github',     'name' => 'GitHub',    'color' => '#6366f1'],
-                            ['icon' => 'fas fa-database',   'name' => 'MySQL',     'color' => '#f59e0b'],
-                            ['icon' => 'fas fa-terminal',   'name' => 'VS Code',   'color' => '#06b6d4'],
-                            ['icon' => 'fab fa-figma',      'name' => 'Figma',     'color' => '#a855f7'],
-                            ['icon' => 'fab fa-npm',        'name' => 'NPM',       'color' => '#ef4444'],
-                            ['icon' => 'fas fa-server',     'name' => 'Apache',    'color' => '#8b5cf6'],
-                            ['icon' => 'fab fa-docker',     'name' => 'Docker',    'color' => '#0ea5e9'],
+                            ['icon' => 'fab fa-git-alt',  'name' => 'Git',    'color' => '#f97316'],
+                            ['icon' => 'fab fa-github',   'name' => 'GitHub', 'color' => '#6366f1'],
+                            ['icon' => 'fas fa-database', 'name' => 'MySQL',  'color' => '#f59e0b'],
+                            ['icon' => 'fas fa-terminal', 'name' => 'VS Code','color' => '#06b6d4'],
+                            ['icon' => 'fab fa-figma',    'name' => 'Figma',  'color' => '#a855f7'],
+                            ['icon' => 'fab fa-npm',      'name' => 'NPM',    'color' => '#ef4444'],
+                            ['icon' => 'fas fa-server',   'name' => 'Apache', 'color' => '#8b5cf6'],
+                            ['icon' => 'fab fa-docker',   'name' => 'Docker', 'color' => '#0ea5e9'],
                         ];
                         foreach ($tools as $tool): ?>
-                            <div style="
-                                display: flex;
-                                flex-direction: column;
-                                align-items: center;
-                                gap: 0.4rem;
+                            <div class="tool-item" style="
+                                display: flex; flex-direction: column;
+                                align-items: center; gap: 0.4rem;
                                 padding: 0.85rem 0.5rem;
                                 border-radius: 14px;
                                 transition: all 0.3s ease;
                                 cursor: default;
-                                border: 1px solid transparent;
-                            " class="tool-item">
+                                border: 1px solid transparent;">
                                 <i class="<?= $tool['icon'] ?>"
-                                   style="font-size: 1.5rem; color: <?= $tool['color'] ?>;
-                                          transition: transform 0.3s ease;"></i>
-                                <span style="font-size: 0.7rem; font-weight: 600; color: #94a3b8;">
+                                style="font-size: 1.5rem; color: <?= $tool['color'] ?>;
+                                        transition: transform 0.3s ease;"></i>
+                                <span style="font-size: 0.7rem; font-weight: 600;
+                                            color: #94a3b8;">
                                     <?= $tool['name'] ?>
                                 </span>
                             </div>
@@ -1216,64 +1605,34 @@
         </div>
 
         <!-- ===== CTA BANNER ===== -->
-        <div class="reveal" style="
-            border-radius: 28px;
-            padding: 3rem 2.5rem;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        ">
-            <!-- decorative circles -->
-            <div style="position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:rgba(255,255,255,0.08);"></div>
-            <div style="position:absolute; bottom:-40px; left:-40px; width:150px; height:150px; border-radius:50%; background:rgba(255,255,255,0.06);"></div>
+        <div class="cta-banner reveal">
+            <div style="position:absolute; top:-60px; right:-60px; width:200px; height:200px;
+                        border-radius:50%; background:rgba(255,255,255,0.08);"></div>
+            <div style="position:absolute; bottom:-40px; left:-40px; width:150px; height:150px;
+                        border-radius:50%; background:rgba(255,255,255,0.06);"></div>
 
             <div style="position: relative; z-index: 1;">
-                <p style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 0.75rem;">
+                <p style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.15em;
+                        text-transform: uppercase; color: rgba(255,255,255,0.7);
+                        margin-bottom: 0.75rem;">
                     Let's Work Together
                 </p>
-                <h3 style="font-size: 2rem; font-weight: 800; color: white; margin-bottom: 1rem; line-height: 1.2;">
+                <h3 style="font-size: clamp(1.2rem, 4vw, 2rem); font-weight: 800;
+                            color: white; margin-bottom: 1rem; line-height: 1.2;">
                     Have a Project in Mind? 🚀
                 </h3>
-                <p style="font-size: 0.95rem; color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 2rem; line-height: 1.7;">
-                    I'm always excited to work on new challenges. 
+                <p style="font-size: clamp(0.82rem, 2vw, 0.95rem);
+                        color: rgba(255,255,255,0.8);
+                        max-width: 480px; margin: 0 auto 2rem; line-height: 1.7;">
+                    I'm always excited to work on new challenges.
                     Let's discuss how I can help bring your vision to life.
                 </p>
-                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                    <a href="contacts.php" style="
-                        display: inline-flex;
-                        align-items: center;
-                        gap: 0.5rem;
-                        padding: 0.85rem 2rem;
-                        background: white;
-                        color: #6366f1;
-                        border-radius: 50px;
-                        font-weight: 700;
-                        font-size: 0.9rem;
-                        text-decoration: none;
-                        transition: all 0.3s ease;
-                        font-family: 'Poppins', sans-serif;
-                    " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.2)'"
-                       onmouseout="this.style.transform=''; this.style.boxShadow=''">
+                <div class="cta-buttons">
+                    <a href="contacts.php" class="cta-btn-primary">
                         <i class="fas fa-paper-plane"></i>
                         <span>Get In Touch</span>
                     </a>
-                    <a href="project.php" style="
-                        display: inline-flex;
-                        align-items: center;
-                        gap: 0.5rem;
-                        padding: 0.85rem 2rem;
-                        background: rgba(255,255,255,0.15);
-                        color: white;
-                        border-radius: 50px;
-                        font-weight: 600;
-                        font-size: 0.9rem;
-                        text-decoration: none;
-                        border: 2px solid rgba(255,255,255,0.3);
-                        transition: all 0.3s ease;
-                        font-family: 'Poppins', sans-serif;
-                    " onmouseover="this.style.background='rgba(255,255,255,0.25)'; this.style.transform='translateY(-3px)'"
-                       onmouseout="this.style.background='rgba(255,255,255,0.15)'; this.style.transform=''">
+                    <a href="project.php" class="cta-btn-secondary">
                         <i class="fas fa-eye"></i>
                         <span>View Projects</span>
                     </a>

@@ -12,7 +12,8 @@ define('SITE_TITLE',    'Azizi | Web Developer');
 
 // ✅ UPDATED - folder name is Myportfilo
 define('SITE_URL',      'http://localhost/Myportfilo');
-
+// define('SITE_URL',      'https://aziziportfolio.kesug.com');
+// 
 define('SITE_EMAIL',    'samiaziziazizi6367@gmail.com');
 define('SITE_PHONE',    '+93770216367');
 define('SITE_LOCATION', 'Nangarhar, Afghanistan');

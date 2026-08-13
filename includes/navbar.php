@@ -8,9 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
-     <?php
-       include('functions.php');
-     ?>
     <style>
         * {
             margin: 0;
@@ -985,7 +982,7 @@
                     <img src="assets/images/Azizi log.png" alt="Azizi Logo" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%236366f1%22 width=%22100%22 height=%22100%22 rx=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Poppins%22 font-size=%2240%22 font-weight=%22700%22>A</text></svg>'">
                 </div>
                 <div class="logo-text">
-                     <?php echo getAllSettings()['site_name'] ?>
+                       Samiullah Azizi
                     <span>Portfolio</span>
                 </div>
             </a>
@@ -1038,42 +1035,45 @@
 
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="#home" class="mobile-nav-link active">
+        <a href="/index.php" class="mobile-nav-link active">
             <i class="fas fa-home"></i>
             <span>Home</span>
         </a>
-        <a href="#about" class="mobile-nav-link">
+        <a href="about.php" class="mobile-nav-link">
             <i class="fas fa-user"></i>
             <span>About</span>
         </a>
-        <a href="#projects" class="mobile-nav-link">
+        <a href="project.php" class="mobile-nav-link">
             <i class="fas fa-code"></i>
             <span>Projects</span>
         </a>
-        <a href="#contact" class="mobile-nav-link">
+        <a href="contacts.php" class="mobile-nav-link">
             <i class="fas fa-envelope"></i>
             <span>Contact</span>
         </a>
 
         <div class="mobile-divider"></div>
 
-        <a href="#contact" class="mobile-cta">
+        <a href="contacts.php" class="mobile-cta">
             <i class="fas fa-paper-plane"></i>
             <span>Hire Me</span>
         </a>
 
         <div class="mobile-socials">
-            <a href="#" class="mobile-social-link" aria-label="GitHub">
+            <a href="https://github.com/mehdiAzizi6367" class="mobile-social-link" aria-label="GitHub">
                 <i class="fab fa-github"></i>
             </a>
-            <a href="#" class="mobile-social-link" aria-label="LinkedIn">
+            <a href="" class="mobile-social-link" aria-label="LinkedIn">
                 <i class="fab fa-linkedin-in"></i>
             </a>
-            <a href="#" class="mobile-social-link" aria-label="Twitter">
-                <i class="fab fa-twitter"></i>
+            <a href="https://www.facebook.com/profile.php?id=100088910771928" class="mobile-social-link" aria-label="Facebook">
+                <i class="fab fa-facebook"></i>
             </a>
-            <a href="#" class="mobile-social-link" aria-label="Dribbble">
-                <i class="fab fa-dribbble"></i>
+            <a href="https://wa.me/93770216367" class="mobile-social-link" aria-label="Whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://www.fiverr.com/samiazizi6367" class="mobile-social-link" aria-label="Fiverr">
+                <i class="fa-solid fa-briefcase"></i>
             </a>
         </div>
     </div>
@@ -1091,13 +1091,13 @@
             </div>
 
             <h1 class="hero-title">
-                Hi, I'm <span class="gradient-text"><?php echo getAllSettings()['site_name'];?></span><br>
+                Hi, I'm <span class="gradient-text">Sami ullah Azizi</span><br>
                 Creative Developer &<br>
                 <span class="gradient-text">UI/UX Designer</span>
             </h1>
 
             <p class="hero-subtitle">
-                <?php  echo getAllSettings()['hero_subtitle'] ?>
+               I craft beautiful, high-performance digital experiences that leave  asting impressions. Let's build something extraordinary together.
             </p>
 
             <div class="hero-buttons">
@@ -1105,17 +1105,10 @@
                     <span>View My Work</span>
                     <i class="fas fa-arrow-right margin-top:20px;"></i>
                 </a>
-                <a href="#" class="hero-btn hero-btn-secondary">
-                    <i class="fas fa-download"></i>
-                    <span>Download CV</span>
-                </a>
             </div>
         </div>
 
-        <div class="scroll-indicator">
-            <div class="scroll-mouse"></div>
-            <span class="scroll-text">Scroll Down</span>
-        </div>
+        
     </section>
 
     <script>
